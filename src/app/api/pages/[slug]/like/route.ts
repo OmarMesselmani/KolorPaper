@@ -1,14 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { detectBot } from "@/lib/botDetection";
 
-const anonymizeIp = (ip: string | undefined): string => {
+const getRealIp = (ip: string | undefined): string => {
   if (!ip) return "unknown";
-  const cleanIp = ip.replace(/^::ffff:/, "");
-  if (cleanIp.includes(":")) {
-    const parts = cleanIp.split(":");
+  return ip.replace(/^::ffff:/, "");
+};
+
+// Kept only for backwards-compatible lookup of legacy likes recorded with anonymized IPs
+const getLegacyAnonymizedIp = (ip: string): string => {
+  if (ip === "unknown") return "unknown";
+  if (ip.includes(":")) {
+    const parts = ip.split(":");
     return parts.slice(0, Math.max(parts.length - 2, 2)).join(":") + ":0:0";
   }
-  const parts = cleanIp.split(".");
+  const parts = ip.split(".");
   if (parts.length === 4) {
     return parts.slice(0, 3).join(".") + ".0";
   }
@@ -23,13 +29,16 @@ export async function POST(
     const { slug } = await params;
     const body = await req.json();
     const action = body.action; // "like" or "unlike"
-    const ip = anonymizeIp(
+    const ip = getRealIp(
       req.headers.get("cf-connecting-ip") ||
       req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
       undefined
     );
-    const userAgent = req.headers.get("user-agent") || "unknown";
-    
+    const legacyIp = getLegacyAnonymizedIp(ip);
+    const ipCandidates = legacyIp !== ip ? [ip, legacyIp] : [ip];
+    const userAgent = req.headers.get("user-agent") || undefined;
+    const country = req.headers.get("cf-ipcountry") || req.headers.get("x-vercel-ip-country") || "Unknown";
+
     const page = await prisma.coloringPage.findUnique({ where: { slug } });
     if (!page) {
       return NextResponse.json({ error: "Page not found" }, { status: 404 });
@@ -39,7 +48,7 @@ export async function POST(
       where: {
         pageSlug: slug,
         action: "like",
-        ip
+        ip: { in: ipCandidates }
       }
     });
 
@@ -61,6 +70,12 @@ export async function POST(
     } else {
       // action === "like"
       if (!existingLike) {
+        const sixHoursAgo = new Date(Date.now() - 6 * 60 * 60 * 1000);
+        const recentViews = await prisma.pageView.count({
+          where: { ip, createdAt: { gte: sixHoursAgo } }
+        });
+        const botStatus = detectBot(req, recentViews, ip);
+
         const newLikes = page.likes + 1;
         const updatedPage = await prisma.coloringPage.update({
           where: { slug },
@@ -72,7 +87,12 @@ export async function POST(
             pageSlug: slug,
             action: "like",
             ip,
-            userAgent
+            userAgent,
+            country,
+            asn: botStatus.asn,
+            isHosting: botStatus.isHosting,
+            cfBotScore: botStatus.cfBotScore,
+            classification: botStatus.classification
           }
         });
 

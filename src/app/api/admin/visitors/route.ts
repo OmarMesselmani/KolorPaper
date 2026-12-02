@@ -52,21 +52,78 @@ export async function GET(req: NextRequest) {
       classification: string;
     }>();
 
+    // Build a lookup from (date + anonymized IP prefix + userAgent) -> real visitor metadata
+    // so legacy `like` rows (previously saved with .0 IP and missing country/asn/classification)
+    // merge cleanly into their real visitor cluster instead of showing up as separate "Unknown" rows.
+    const toIpPrefix = (ip: string): string => {
+      if (ip.includes(':')) {
+        const parts = ip.split(':');
+        return parts.slice(0, Math.max(parts.length - 2, 2)).join(':') + ':0:0';
+      }
+      const parts = ip.split('.');
+      return parts.length === 4 ? parts.slice(0, 3).join('.') + '.0' : ip;
+    };
+
+    const legacyLikeMatchMap = new Map<string, {
+      ip: string;
+      country: string;
+      asn: string;
+      classification: string;
+      isHosting: boolean;
+      cfBotScore: number | null;
+    }>();
+
+    for (const pv of pageViews) {
+      if (!pv.ip || pv.action === 'like') continue;
+      const dateStr = pv.createdAt.toISOString().split('T')[0];
+      const matchKey = `${dateStr}|${toIpPrefix(pv.ip)}|${pv.userAgent || 'Unknown'}`;
+      if (!legacyLikeMatchMap.has(matchKey)) {
+        legacyLikeMatchMap.set(matchKey, {
+          ip: pv.ip,
+          country: pv.country || 'Unknown',
+          asn: pv.asn || 'Unknown',
+          classification: pv.classification || 'UNKNOWN',
+          isHosting: pv.isHosting,
+          cfBotScore: pv.cfBotScore ?? null,
+        });
+      }
+    }
+
     let clusterCounter = 1;
 
     for (const pv of pageViews) {
       if (!pv.ip) continue;
-      
-      const country = pv.country || 'Unknown';
-      const asn = pv.asn || 'Unknown';
-      const userAgent = pv.userAgent || 'Unknown';
-      // Re-flag known scraper cloud IPs or known bot user agents (e.g. Lightpanda) that were recorded with false-positive "LIKELY HUMAN"
-      const scraperCloud = isKnownScraperCloudIp(pv.ip);
-      const isKnownBot = scraperCloud || isKnownBotUserAgent(pv.userAgent);
-      const classification = isKnownBot && (!pv.classification || pv.classification === 'LIKELY HUMAN' || pv.classification === 'UNKNOWN')
-        ? 'LIKELY BOT'
-        : (pv.classification || 'UNKNOWN');
+
       const dateStr = pv.createdAt.toISOString().split('T')[0];
+      const userAgent = pv.userAgent || 'Unknown';
+
+      let effectiveIp = pv.ip;
+      let country = pv.country || 'Unknown';
+      let asn = pv.asn || 'Unknown';
+      let rawClassification = pv.classification || 'UNKNOWN';
+      let effectiveIsHosting = pv.isHosting;
+      let effectiveCfBotScore = pv.cfBotScore ?? null;
+
+      // Merge legacy anonymized like rows into their matching real visitor cluster
+      if (pv.action === 'like' && country === 'Unknown' && asn === 'Unknown') {
+        const matchKey = `${dateStr}|${toIpPrefix(pv.ip)}|${userAgent}`;
+        const matched = legacyLikeMatchMap.get(matchKey);
+        if (matched) {
+          effectiveIp = matched.ip;
+          country = matched.country;
+          asn = matched.asn;
+          rawClassification = matched.classification;
+          effectiveIsHosting = matched.isHosting;
+          effectiveCfBotScore = matched.cfBotScore;
+        }
+      }
+
+      // Re-flag known scraper cloud IPs or known bot user agents (e.g. Lightpanda) that were recorded with false-positive "LIKELY HUMAN"
+      const scraperCloud = isKnownScraperCloudIp(effectiveIp);
+      const isKnownBot = scraperCloud || isKnownBotUserAgent(pv.userAgent);
+      const classification = isKnownBot && (!rawClassification || rawClassification === 'LIKELY HUMAN' || rawClassification === 'UNKNOWN')
+        ? 'LIKELY BOT'
+        : rawClassification;
       
       const clusterKey = `${dateStr}-${country}-${asn}-${classification}`; // Grouping by Date, Country, ASN, and Classification
       
@@ -81,18 +138,18 @@ export async function GET(req: NextRequest) {
           downloads: 0,
           likes: 0,
           lastActive: pv.createdAt,
-          isHosting: pv.isHosting || scraperCloud,
-          cfBotScore: pv.cfBotScore || null,
+          isHosting: effectiveIsHosting || scraperCloud,
+          cfBotScore: effectiveCfBotScore,
           classification
         });
       }
       
       const cluster = clustersMap.get(clusterKey)!;
       
-      if (!cluster.ipStats.has(pv.ip)) {
-        cluster.ipStats.set(pv.ip, { views: 0, downloads: 0, likes: 0 });
+      if (!cluster.ipStats.has(effectiveIp)) {
+        cluster.ipStats.set(effectiveIp, { views: 0, downloads: 0, likes: 0 });
       }
-      const ipStat = cluster.ipStats.get(pv.ip)!;
+      const ipStat = cluster.ipStats.get(effectiveIp)!;
       
       if (pv.action === 'view') {
         cluster.views++;

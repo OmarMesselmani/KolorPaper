@@ -125,13 +125,14 @@ export default function AdminVisitors({ token }: AdminVisitorsProps) {
     switch (status) {
       case 'LIKELY BOT':
       case 'BOT':
-        return <span className="px-2 py-1 bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 rounded-md text-[10px] font-black uppercase tracking-wider">Likely Bot</span>;
+        return <span className="px-2 py-1 bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 rounded-md text-[10px] font-black uppercase tracking-wider">Bot</span>;
       case 'SUSPICIOUS':
         return <span className="px-2 py-1 bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400 rounded-md text-[10px] font-black uppercase tracking-wider">Suspicious</span>;
       case 'VERIFIED BOT':
         return <span className="px-2 py-1 bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 rounded-md text-[10px] font-black uppercase tracking-wider">Verified Bot</span>;
       case 'LIKELY HUMAN':
-        return <span className="px-2 py-1 bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400 rounded-md text-[10px] font-black uppercase tracking-wider">Likely Human</span>;
+      case 'HUMAN':
+        return <span className="px-2 py-1 bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400 rounded-md text-[10px] font-black uppercase tracking-wider">Human</span>;
       default:
         return <span className="px-2 py-1 bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400 rounded-md text-[10px] font-black uppercase tracking-wider">Unknown</span>;
     }
@@ -141,11 +142,99 @@ export default function AdminVisitors({ token }: AdminVisitorsProps) {
     const lower = ua.toLowerCase();
     if (lower.includes("googlebot") || lower.includes("bingbot") || lower.includes("yandexbot") || lower.includes("baiduspider")) return "Search Engine Bot";
     if (lower.includes("python") || lower.includes("curl") || lower.includes("wget")) return "Script / Scraper";
-    if (lower.includes("chrome") && lower.includes("edg")) return "Edge";
-    if (lower.includes("chrome")) return "Chrome";
-    if (lower.includes("firefox")) return "Firefox";
+    if (lower.includes("edg")) return "Edge";
+    if (lower.includes("opr") || lower.includes("opera")) return "Opera";
+    if (lower.includes("chrome") || lower.includes("crios")) return "Chrome";
+    if (lower.includes("firefox") || lower.includes("fxios")) return "Firefox";
     if (lower.includes("safari") && !lower.includes("chrome")) return "Safari";
-    return "Unknown Device";
+    return "Unknown";
+  };
+
+  const getBrowserIcon = (ua: string) => {
+    const browser = parseUserAgent(ua);
+
+    switch (browser) {
+      case "Chrome":
+        return (
+          <span className="inline-flex items-center justify-center p-1.5 bg-gray-100 dark:bg-gray-800 rounded-lg flex-shrink-0" title="Chrome">
+            <svg className="w-4 h-4" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="#4285F4" />
+              <path d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.7A9.96 9.96 0 0 1 12 2Z" fill="#EA4335" />
+              <path d="M2 12a10 10 0 0 1 2.34-8.3l3.33 5.8A5 5 0 0 0 12 17l-3.33 5.77A10 10 0 0 1 2 12Z" fill="#34A853" />
+              <path d="M20.66 7A10 10 0 0 1 8.67 22.77L12 17a5 5 0 0 0 0-10h8.66Z" fill="#FBBC05" />
+              <circle cx="12" cy="12" r="4.2" fill="#FFFFFF" />
+              <circle cx="12" cy="12" r="3.2" fill="#4285F4" />
+            </svg>
+          </span>
+        );
+      case "Safari":
+        return (
+          <span className="inline-flex items-center justify-center p-1.5 bg-sky-50 dark:bg-sky-900/25 rounded-lg flex-shrink-0" title="Safari">
+            <svg className="w-4 h-4" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="#0EA5E9" />
+              <circle cx="12" cy="12" r="8.2" fill="none" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="1.5 2" opacity="0.7" />
+              <polygon points="16.8,7.2 13.6,13.6 10.4,10.4" fill="#EF4444" />
+              <polygon points="7.2,16.8 10.4,10.4 13.6,13.6" fill="#FFFFFF" />
+              <circle cx="12" cy="12" r="1" fill="#0F172A" />
+            </svg>
+          </span>
+        );
+      case "Firefox":
+        return (
+          <span className="inline-flex items-center justify-center p-1.5 bg-orange-50 dark:bg-orange-900/25 rounded-lg flex-shrink-0" title="Firefox">
+            <svg className="w-4 h-4" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.5" fill="#F97316" />
+              <circle cx="12.5" cy="12.5" r="5" fill="#7C3AED" />
+              <path d="M18.5 6.5c-1.5-2-4.5-3.2-7.5-2.5 2 .7 3.2 2 3.2 3.8 0 2.5-2 4.5-4.5 4.5-1.4 0-2.7-.6-3.5-1.7-.4 3.5 1.8 7 5.5 7.7 4.4.8 8.6-2.4 8.8-7 .1-1.8-.6-3.6-2-4.8Z" fill="#FB923C" />
+              <path d="M16.5 7.5c-.8-1.4-2.5-2.3-4.2-2.2 1.3.7 2 1.7 2 3 0 2.2-1.8 4-4 4-.9 0-1.8-.3-2.5-.9.3 2.6 2.4 4.7 5.1 4.8 3.2.1 5.6-2.6 5.1-5.8-.2-1.1-.7-2.1-1.5-2.9Z" fill="#FACC15" opacity="0.85" />
+            </svg>
+          </span>
+        );
+      case "Edge":
+        return (
+          <span className="inline-flex items-center justify-center p-1.5 bg-cyan-50 dark:bg-cyan-900/25 rounded-lg flex-shrink-0" title="Edge">
+            <svg className="w-4 h-4" viewBox="0 0 24 24">
+              <path d="M21 12.2c0-4.9-3.9-9-9-9-4.5 0-8.2 3.3-8.9 7.6 1.2-1.5 3.2-2.4 5.4-2.4 3.2 0 5.5 1.9 5.5 4.3 0 1.4-.9 2.4-2.2 2.4-.9 0-1.6-.4-2-1.1-.4 2.4 1.3 4.8 4.4 4.8 3.8 0 6.8-2.9 6.8-6.6Z" fill="#0EA5E9" />
+              <path d="M3.1 10.8C2.9 11.5 2.8 12.3 2.8 13c0 4.6 3.7 8.3 8.4 8.3 2.4 0 4.6-.9 6.2-2.5-1.2.6-2.6.9-4 .9-3.6 0-6.5-2.4-6.5-5.6 0-1.3.5-2.5 1.4-3.4-1.9-.6-3.8-.5-5.2.1Z" fill="#10B981" />
+            </svg>
+          </span>
+        );
+      case "Opera":
+        return (
+          <span className="inline-flex items-center justify-center p-1.5 bg-red-50 dark:bg-red-900/25 rounded-lg flex-shrink-0" title="Opera">
+            <svg className="w-4 h-4" viewBox="0 0 24 24">
+              <path d="M12 2.5C6.8 2.5 2.5 6.8 2.5 12S6.8 21.5 12 21.5 21.5 17.2 21.5 12 17.2 2.5 12 2.5Zm0 15.2c-2.3 0-4-2.5-4-5.7s1.7-5.7 4-5.7 4 2.5 4 5.7-1.7 5.7-4 5.7Z" fill="#EF4444" />
+            </svg>
+          </span>
+        );
+      case "Search Engine Bot":
+        return (
+          <span className="inline-flex items-center justify-center p-1.5 bg-indigo-50 dark:bg-indigo-900/25 text-indigo-600 dark:text-indigo-400 rounded-lg flex-shrink-0" title="Search Engine Bot">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path strokeLinecap="round" d="m20 20-3.5-3.5" />
+            </svg>
+          </span>
+        );
+      case "Script / Scraper":
+        return (
+          <span className="inline-flex items-center justify-center p-1.5 bg-amber-50 dark:bg-amber-900/25 text-amber-600 dark:text-amber-400 rounded-lg flex-shrink-0" title="Script / Scraper">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <polyline strokeLinecap="round" strokeLinejoin="round" points="4 17 10 11 4 5" />
+              <line strokeLinecap="round" x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+          </span>
+        );
+      default:
+        return (
+          <span className="inline-flex items-center justify-center p-1.5 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 rounded-lg flex-shrink-0" title="Unknown Browser">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+            </svg>
+          </span>
+        );
+    }
   };
 
   const getDeviceType = (ua: string): 'phone' | 'computer' | 'other' => {
@@ -344,16 +433,12 @@ export default function AdminVisitors({ token }: AdminVisitorsProps) {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2.5">
                         {getDeviceIcon(visitor.userAgent)}
-                        <div className="flex flex-col min-w-0">
-                          <span className="text-sm font-bold text-[#0F0728] dark:text-white truncate" title={parseUserAgent(visitor.userAgent)}>
-                            {parseUserAgent(visitor.userAgent)}
-                          </span>
-                          <span className="text-[10px] text-gray-400 truncate max-w-[150px] md:max-w-[200px]" title={visitor.userAgent}>
-                            {visitor.userAgent}
-                          </span>
-                        </div>
+                        {getBrowserIcon(visitor.userAgent)}
+                        <span className="text-[10px] text-gray-400 truncate max-w-[130px] md:max-w-[170px]" title={visitor.userAgent}>
+                          {visitor.userAgent}
+                        </span>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
