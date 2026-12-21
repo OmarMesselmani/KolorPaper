@@ -43,6 +43,24 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/cdn-cgi/image/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex",
+          },
+        ],
+      },
+      {
+        source: "/uploads/thumbnails/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           {

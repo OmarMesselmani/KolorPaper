@@ -1,6 +1,31 @@
 import { cache } from "react";
-import { Category, ColoringPage } from "@/types";
+import { Category, ColoringCardData, ColoringPage, NavCategory } from "@/types";
 import { prisma } from "@/lib/db";
+
+export function toColoringCardData(page: ColoringPage, includeAlt: boolean = true): ColoringCardData {
+  return {
+    id: page.id,
+    title: page.title,
+    slug: page.slug,
+    thumbnailUrl: page.thumbnailUrl,
+    ...(includeAlt && page.imageAlt ? { imageAlt: page.imageAlt } : {}),
+    categorySlug: page.categorySlug,
+    ...(page.subCategorySlug ? { subCategorySlug: page.subCategorySlug } : {}),
+    views: page.views,
+    downloads: page.downloads,
+    likes: page.likes,
+    createdAt: page.createdAt,
+  };
+}
+
+export function toNavCategory(cat: Category): NavCategory {
+  return {
+    id: cat.id,
+    title: cat.title,
+    slug: cat.slug,
+    ...(cat.parentSlug ? { parentSlug: cat.parentSlug } : {}),
+  };
+}
 
 // Remove API_URL as we now fetch directly from the database in Server Components
 

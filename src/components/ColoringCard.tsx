@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { ColoringPage } from "@/types";
+import { ColoringCardData } from "@/types";
 
 function formatCount(n: number): string {
   if (n >= 1_000_000) {
@@ -19,8 +19,9 @@ function formatCount(n: number): string {
 
 let rateLimitCheckPromise: Promise<any> | null = null;
 let lastRateLimitCheckTime = 0;
+const printImageUrlCache = new Map<string, string>();
 
-export default function ColoringCard({ page }: { page: ColoringPage }) {
+export default function ColoringCard({ page, decorativeImage = false }: { page: ColoringCardData; decorativeImage?: boolean }) {
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(page.likes || 0);
   const [isPrinting, setIsPrinting] = useState(false);
@@ -153,13 +154,33 @@ export default function ColoringCard({ page }: { page: ColoringPage }) {
     }
   };
 
-  const handlePrint = (e: React.MouseEvent) => {
+  const handlePrint = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
     if (isPrinting) return;
 
     setIsPrinting(true);
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
+
+    let fullImageUrl = printImageUrlCache.get(page.slug) || '';
+    if (!fullImageUrl) {
+      try {
+        const pageRes = await fetch(`${API_URL}/pages/${encodeURIComponent(page.slug)}`);
+        if (pageRes.ok) {
+          const pageData = await pageRes.json();
+          if (pageData?.imageUrl) {
+            fullImageUrl = pageData.imageUrl;
+            printImageUrlCache.set(page.slug, fullImageUrl);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to fetch full image URL for printing", err);
+      }
+    }
+    if (!fullImageUrl) {
+      fullImageUrl = page.thumbnailUrl;
+    }
 
     // Check if we already have a print container
     let printContainer = document.getElementById('print-container');
@@ -210,7 +231,7 @@ export default function ColoringCard({ page }: { page: ColoringPage }) {
       document.head.appendChild(style);
     }
 
-    printContainer.innerHTML = `<img src="${page.imageUrl}" />`;
+    printContainer.innerHTML = `<img src="${fullImageUrl}" />`;
 
     const img = printContainer.querySelector('img');
     if (img) {
@@ -245,7 +266,6 @@ export default function ColoringCard({ page }: { page: ColoringPage }) {
     }
 
     // Track print event as download on backend
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
     fetch(`${API_URL}/pages/${page.slug}/download`, { method: 'POST' })
       .then(res => {
         if (res.status === 429) {
@@ -272,7 +292,7 @@ export default function ColoringCard({ page }: { page: ColoringPage }) {
         <div className="relative w-full h-full">
           <Image
             src={page.thumbnailUrl}
-            alt={page.imageAlt || page.title}
+            alt={decorativeImage ? "" : (page.imageAlt || page.title)}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             draggable={false}

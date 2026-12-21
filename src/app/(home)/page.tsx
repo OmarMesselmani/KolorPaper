@@ -1,4 +1,4 @@
-import { getHomePageData, getTopDownloadedSubcategories } from "@/lib/data";
+import { getHomePageData, getTopDownloadedSubcategories, toColoringCardData } from "@/lib/data";
 import { getRandomPostsData } from "@/lib/blog-data";
 import Hero from "@/components/Hero";
 import StatsBar from "@/components/StatsBar";
@@ -32,9 +32,9 @@ export default async function Home() {
       <Hero />
       <HomeCategoriesCarousel categories={topSubCategories} />
       <HomePagesGrid
-        newest={homeData.newest}
-        mostDownloaded={homeData.mostDownloaded}
-        mostLiked={homeData.mostLiked}
+        newest={homeData.newest.map(p => toColoringCardData(p, true))}
+        mostDownloaded={homeData.mostDownloaded.map(p => toColoringCardData(p, true))}
+        mostLiked={homeData.mostLiked.map(p => toColoringCardData(p, true))}
       />
       <StatsBar />
       <WhyUs />

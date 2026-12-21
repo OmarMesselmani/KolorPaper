@@ -90,8 +90,10 @@ export async function POST(req: NextRequest) {
     }
     const buffer = bytes;
 
-    const isImage = fileType !== "pdf";
-    const targetDir = isImage ? "images" : "pdf";
+    const isPdf = fileType === "pdf";
+    const isDirectThumbnail = fileType === "thumbnail";
+    const isImage = !isPdf;
+    const targetDir = isPdf ? "pdf" : isDirectThumbnail ? "thumbnails" : "images";
 
     // Basic filename parsing for edge (no path module)
     const cleanFileName = fileName.split('/').pop()?.split('\\').pop() || "upload";
@@ -130,16 +132,21 @@ export async function POST(req: NextRequest) {
       .replace(/-+/g, "-")
       .replace(/^-|-$/g, "");
     const uniqueSuffix = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}`;
-    const safeFileName = `${nameWithoutExt}-${uniqueSuffix}${ext}`;
+    const actualExt =
+      detectedMimeType === "application/pdf" ? ".pdf" :
+      detectedMimeType === "image/webp" ? ".webp" :
+      detectedMimeType === "image/jpeg" ? ".jpg" :
+      detectedMimeType === "image/png" ? ".png" :
+      detectedMimeType === "image/gif" ? ".gif" :
+      ext;
+    const baseSafeFileName = `${nameWithoutExt}-${uniqueSuffix}${actualExt}`;
+    const safeFileName = isDirectThumbnail && !baseSafeFileName.startsWith("thumb-")
+      ? `thumb-${baseSafeFileName}`
+      : baseSafeFileName;
     
     const s3Key = `uploads/${targetDir}/${safeFileName}`;
 
-    let contentType = "application/octet-stream";
-    if (ext === ".pdf") contentType = "application/pdf";
-    else if (ext === ".jpg" || ext === ".jpeg") contentType = "image/jpeg";
-    else if (ext === ".png") contentType = "image/png";
-    else if (ext === ".webp") contentType = "image/webp";
-    else if (ext === ".gif") contentType = "image/gif";
+    const contentType = detectedMimeType;
 
     // Format the URL as: https://<endpoint>/<bucket>/<key>
     const baseUrl = R2_ENDPOINT.replace(/\/$/, "");
@@ -164,6 +171,10 @@ export async function POST(req: NextRequest) {
 
     // Generate public URL based on the R2 Public URL endpoint
     const absoluteUrl = `${R2_PUBLIC_URL.replace(/\/$/, '')}/${s3Key}`;
+
+    if (isDirectThumbnail) {
+      return NextResponse.json({ url: absoluteUrl, thumbnailUrl: absoluteUrl });
+    }
 
     if (isImage) {
       let thumbnailUrl = absoluteUrl;

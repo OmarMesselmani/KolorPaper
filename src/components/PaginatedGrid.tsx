@@ -1,10 +1,10 @@
 'use client';
 import { useState } from "react";
-import { ColoringPage } from "@/types";
+import { ColoringCardData } from "@/types";
 import ColoringCard from "./ColoringCard";
 import LoadMore from "./LoadMore";
 
-export default function PaginatedGrid({ pages, columns = 5 }: { pages: ColoringPage[], columns?: 4 | 5 }) {
+export default function PaginatedGrid({ pages, columns = 5 }: { pages: ColoringCardData[], columns?: 4 | 5 }) {
   const itemsPerPage = 16;
   const [visibleCount, setVisibleCount] = useState(itemsPerPage);
 

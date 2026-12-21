@@ -129,9 +129,8 @@ export default function AdminTags({ token }: { token: string }) {
           },
           body: JSON.stringify({
             fileName: file.type.startsWith("image/") ? file.name.replace(/\.[^/.]+$/, ".webp") : file.name,
-            fileType: "image",
+            fileType: "thumbnail",
             base64Data: thumbBase64Data || base64Data,
-            thumbBase64Data: undefined
           })
         });
 
@@ -140,7 +139,7 @@ export default function AdminTags({ token }: { token: string }) {
           throw new Error(data.error || "Upload failed");
         }
 
-        setFormData(prev => ({ ...prev, imageUrl: data.url }));
+        setFormData(prev => ({ ...prev, imageUrl: data.thumbnailUrl || data.url }));
       } catch (err) {
         console.error(err);
         setError(err instanceof Error ? err.message : "Failed to upload file.");

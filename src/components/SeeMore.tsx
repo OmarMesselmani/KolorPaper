@@ -1,5 +1,5 @@
 import { ColoringPage } from "@/types";
-import { cachedGetColoringPages, cyclicSlice } from "@/lib/data";
+import { cachedGetColoringPages, cyclicSlice, toColoringCardData } from "@/lib/data";
 import { prisma } from "@/lib/db";
 import ColoringCard from "./ColoringCard";
 
@@ -82,7 +82,7 @@ export default async function SeeMore({ currentPage }: { currentPage: ColoringPa
           
           return (
             <div key={page.id} className={visibilityClass}>
-              <ColoringCard page={page} />
+              <ColoringCard page={toColoringCardData(page, false)} decorativeImage />
             </div>
           );
         })}

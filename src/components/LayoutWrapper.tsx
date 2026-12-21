@@ -5,14 +5,14 @@ import { useEffect } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import BackToTop from "./BackToTop";
-import type { Category } from "@/types";
+import type { NavCategory } from "@/types";
 
 export default function LayoutWrapper({
   children,
   categories,
 }: {
   children: React.ReactNode;
-  categories: Category[];
+  categories: NavCategory[];
 }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");

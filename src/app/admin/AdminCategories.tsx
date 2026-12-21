@@ -132,9 +132,8 @@ export default function AdminCategories({ token }: AdminCategoriesProps) {
           },
           body: JSON.stringify({
             fileName: file.type.startsWith("image/") ? file.name.replace(/\.[^/.]+$/, ".webp") : file.name,
-            fileType: "image",
-            base64Data: base64Data,
-            thumbBase64Data: thumbBase64Data
+            fileType: "thumbnail",
+            base64Data: thumbBase64Data || base64Data,
           })
         });
 
@@ -143,7 +142,7 @@ export default function AdminCategories({ token }: AdminCategoriesProps) {
           throw new Error(data.error || "Upload failed");
         }
 
-        // Use the thumbnail URL for categories — lighter and avoids CDN rate limiting
+        // Category cards use /uploads/thumbnails/ so they stay lightweight and excluded from Google Images indexing
         setImageUrl(data.thumbnailUrl || data.url);
         setSuccess(`File "${file.name}" uploaded successfully!`);
       } catch (err) {

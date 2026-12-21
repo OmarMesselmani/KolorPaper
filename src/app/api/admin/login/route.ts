@@ -17,7 +17,11 @@ export async function POST(req: NextRequest) {
     }
 
     let ratelimit: Ratelimit | null = null;
-    if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+    if (
+      process.env.NODE_ENV === "production" &&
+      process.env.UPSTASH_REDIS_REST_URL &&
+      process.env.UPSTASH_REDIS_REST_TOKEN
+    ) {
       const redis = new Redis({
         url: process.env.UPSTASH_REDIS_REST_URL,
         token: process.env.UPSTASH_REDIS_REST_TOKEN,
@@ -31,22 +35,27 @@ export async function POST(req: NextRequest) {
     }
 
     if (ratelimit) {
-      // Get the IP address of the client
-      const ip = req.headers.get("x-forwarded-for") ?? "127.0.0.1";
-      const { success, limit, reset, remaining } = await ratelimit.limit(`ratelimit_login_${ip}`);
+      try {
+        // Get the IP address of the client
+        const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "127.0.0.1";
+        const { success, limit, reset, remaining } = await ratelimit.limit(`ratelimit_login_${ip}`);
 
-      if (!success) {
-        return NextResponse.json(
-          { error: "Too many login attempts. Please try again in 24 hours." },
-          { 
-            status: 429,
-            headers: {
-              "X-RateLimit-Limit": limit.toString(),
-              "X-RateLimit-Remaining": remaining.toString(),
-              "X-RateLimit-Reset": reset.toString(),
+        if (!success) {
+          return NextResponse.json(
+            { error: "Too many login attempts. Please try again in 24 hours." },
+            { 
+              status: 429,
+              headers: {
+                "X-RateLimit-Limit": limit.toString(),
+                "X-RateLimit-Remaining": remaining.toString(),
+                "X-RateLimit-Reset": reset.toString(),
+              }
             }
-          }
-        );
+          );
+        }
+      } catch (rateLimitError) {
+        // Fail open if Redis is unreachable so admin is never locked out with 500
+        console.error("Admin login rate limit check failed (continuing):", rateLimitError);
       }
     }
 

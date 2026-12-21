@@ -1,4 +1,4 @@
-import { cachedGetCategoryBySlug, cachedGetColoringPageBySlug, getCategories, cachedGetColoringPages, cachedGetAllCategories, cachedGetAllCustomTagNames, cyclicSlice } from "@/lib/data";
+import { cachedGetCategoryBySlug, cachedGetColoringPageBySlug, getCategories, cachedGetColoringPages, cachedGetAllCategories, cachedGetAllCustomTagNames, cyclicSlice, toColoringCardData } from "@/lib/data";
 import Image from "next/image";
 import Tag from "@/components/Tag";
 import CategoryCard from "@/components/CategoryCard";
@@ -200,7 +200,8 @@ export default async function DynamicPage({
                 "name": "KolorPaper",
                 "url": siteUrl
               },
-              "primaryImageOfPage": { "@id": `${siteUrl}/${slug.join('/')}#primaryimage` }
+              "primaryImageOfPage": { "@id": `${siteUrl}/${slug.join('/')}#primaryimage` },
+              "mainEntity": { "@id": `${siteUrl}/${slug.join('/')}#primaryimage` }
             })
           }}
         />
@@ -373,7 +374,7 @@ export default async function DynamicPage({
                     </h3>
                     <div className="flex flex-col gap-4">
                       {relatedPages.map(page => (
-                        <RelatedCard key={page.id} page={page} />
+                        <RelatedCard key={page.id} page={toColoringCardData(page, false)} />
                       ))}
                     </div>
                   </div>
@@ -446,7 +447,7 @@ export default async function DynamicPage({
                     <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2 md:gap-3 before:content-[''] before:block before:w-1 before:h-5 md:before:h-6 before:bg-purple-600 before:rounded-sm">Coloring Pages</h2>
                     <FilterDrawer />
                   </div>
-                  <PaginatedGrid pages={pages} columns={categoryTags.length > 0 ? 4 : 5} />
+                  <PaginatedGrid pages={pages.map(p => toColoringCardData(p, true))} columns={categoryTags.length > 0 ? 4 : 5} />
                 </div>
               )}
 

@@ -3,11 +3,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { Category } from '@/types';
+import { NavCategory } from '@/types';
 import SearchBar from './SearchBar';
 import DarkModeToggle from './DarkModeToggle';
 
-export default function NavMenu({ categories }: { categories: Category[] }) {
+export default function NavMenu({ categories }: { categories: NavCategory[] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [expandedCats, setExpandedCats] = useState<string[]>([]);
   const [mounted, setMounted] = useState(false);

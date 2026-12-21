@@ -2,10 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Category } from '@/types';
+import { NavCategory } from '@/types';
 
 interface FooterProps {
-  categories?: Category[];
+  categories?: NavCategory[];
 }
 
 export default function Footer({ categories = [] }: FooterProps) {

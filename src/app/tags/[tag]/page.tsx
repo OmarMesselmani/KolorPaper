@@ -1,4 +1,4 @@
-import { getPagesByTag } from "@/lib/data";
+import { getPagesByTag, toColoringCardData } from "@/lib/data";
 import { prisma } from "@/lib/db";
 import ColoringCard from "@/components/ColoringCard";
 import PaginatedGrid from "@/components/PaginatedGrid";
@@ -82,7 +82,7 @@ export default async function TagPage({
           </div>
           
           {results.length > 0 ? (
-            <PaginatedGrid pages={results} />
+            <PaginatedGrid pages={results.map(p => toColoringCardData(p, true))} />
           ) : (
             <div className="text-center p-16 bg-white dark:bg-gray-900 rounded-2xl text-gray-500 dark:text-gray-400 border-2 border-dashed border-black/5 dark:border-white/5">
               <p className="text-lg font-bold mb-2">No results found.</p>

@@ -1,14 +1,14 @@
 'use client';
 
 import { useState, useMemo, useEffect } from "react";
-import { ColoringPage } from "@/types";
+import { ColoringCardData } from "@/types";
 import ColoringCard from "./ColoringCard";
 import LoadMore from "./LoadMore";
 
 interface HomePagesGridProps {
-  newest: ColoringPage[];
-  mostDownloaded: ColoringPage[];
-  mostLiked: ColoringPage[];
+  newest: ColoringCardData[];
+  mostDownloaded: ColoringCardData[];
+  mostLiked: ColoringCardData[];
 }
 
 type Tab = "newest" | "downloads" | "likes";

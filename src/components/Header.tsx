@@ -4,9 +4,9 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import SearchBar from "./SearchBar";
 import NavMenu from "./NavMenu";
 import DarkModeToggle from "./DarkModeToggle";
-import { Category } from "@/types";
+import { NavCategory } from "@/types";
 
-export default function Header({ categories }: { categories: Category[] }) {
+export default function Header({ categories }: { categories: NavCategory[] }) {
   return (
     <header className="sticky top-0 z-[100] bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-purple-600/10 dark:border-white/10 py-4 transition-all duration-300 print:hidden">
       <div className="max-w-[1240px] mx-auto px-6">
