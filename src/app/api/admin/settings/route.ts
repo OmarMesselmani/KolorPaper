@@ -10,10 +10,10 @@ function maskKey(key: string): string {
 
 export async function GET() {
   try {
-    const rows = await prisma.siteSetting.findMany({
+    const rows: Array<{ key: string; value: string }> = await prisma.siteSetting.findMany({
       where: { key: { in: [GEMINI_KEY_SETTING, AUTO_TRANSLATE_ES_SETTING] } },
     });
-    const map = new Map(rows.map((r: { key: string; value: string }) => [r.key, r.value]));
+    const map = new Map<string, string>(rows.map((r) => [r.key, r.value]));
     const key = map.get(GEMINI_KEY_SETTING)?.trim() || "";
     const autoFlag = map.get(AUTO_TRANSLATE_ES_SETTING);
 
@@ -51,10 +51,10 @@ export async function PUT(req: NextRequest) {
       });
     }
 
-    const rows = await prisma.siteSetting.findMany({
+    const rows: Array<{ key: string; value: string }> = await prisma.siteSetting.findMany({
       where: { key: { in: [GEMINI_KEY_SETTING, AUTO_TRANSLATE_ES_SETTING] } },
     });
-    const map = new Map(rows.map((r: { key: string; value: string }) => [r.key, r.value]));
+    const map = new Map<string, string>(rows.map((r) => [r.key, r.value]));
     const key = map.get(GEMINI_KEY_SETTING)?.trim() || "";
     const autoFlag = map.get(AUTO_TRANSLATE_ES_SETTING);
 

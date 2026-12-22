@@ -29,10 +29,10 @@ export async function getTranslationSettings(): Promise<{
   autoTranslateEnabled: boolean;
 }> {
   try {
-    const rows = await prisma.siteSetting.findMany({
+    const rows: Array<{ key: string; value: string }> = await prisma.siteSetting.findMany({
       where: { key: { in: [GEMINI_KEY_SETTING, AUTO_TRANSLATE_ES_SETTING] } },
     });
-    const map = new Map(rows.map((r: { key: string; value: string }) => [r.key, r.value]));
+    const map = new Map<string, string>(rows.map((r) => [r.key, r.value]));
     const dbKey = map.get(GEMINI_KEY_SETTING)?.trim() || '';
     const apiKey = dbKey || process.env.GEMINI_API_KEY?.trim() || '';
     const autoFlag = map.get(AUTO_TRANSLATE_ES_SETTING);
