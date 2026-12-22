@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { cachedGetAllCategories, toNavCategory } from "@/lib/data";
+import { localizeCategories } from "@/lib/i18n-data";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import { Tajawal, Outfit } from "next/font/google";
 import Script from "next/script";
@@ -79,7 +80,12 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const categories = await cachedGetAllCategories();
-  const navCategories = categories.map(toNavCategory);
+  const esCategories = await localizeCategories(categories, 'es');
+  const esTitleById = new Map(esCategories.map((c) => [c.id, c.title]));
+  const navCategories = categories.map((c) => ({
+    ...toNavCategory(c),
+    esTitle: esTitleById.get(c.id),
+  }));
 
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning className={`${tajawal.variable} ${outfit.variable}`}>

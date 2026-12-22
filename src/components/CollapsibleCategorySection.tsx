@@ -3,14 +3,16 @@
 import { useState, useEffect, useRef } from 'react';
 import CategoryCard from "@/components/CategoryCard";
 import { Category } from "@/types";
+import { defaultLocale, type Locale } from "@/i18n/config";
 
 interface CollapsibleCategorySectionProps {
   mainCategory: Category;
   subCategories: Category[];
   defaultOpen?: boolean;
+  locale?: Locale;
 }
 
-export default function CollapsibleCategorySection({ mainCategory, subCategories, defaultOpen = true }: CollapsibleCategorySectionProps) {
+export default function CollapsibleCategorySection({ mainCategory, subCategories, defaultOpen = true, locale = defaultLocale }: CollapsibleCategorySectionProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [hasOpened, setHasOpened] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -72,10 +74,10 @@ export default function CollapsibleCategorySection({ mainCategory, subCategories
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 pt-2">
             {subCategories.length > 0 ? (
               subCategories.map(sub => (
-                <CategoryCard key={sub.id} category={sub} />
+                <CategoryCard key={sub.id} category={sub} locale={locale} />
               ))
             ) : (
-              <CategoryCard category={mainCategory} />
+              <CategoryCard category={mainCategory} locale={locale} />
             )}
           </div>
         </div>

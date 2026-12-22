@@ -1,35 +1,29 @@
-const features = [
-  {
-    title: "Colored Reference",
-    description: "Every page comes with a beautifully colored example to inspire your creativity.",
-  },
-  {
-    title: "Completely Free",
-    description: "All coloring pages are 100% free to download and print — no hidden fees, no subscriptions.",
-  },
-  {
-    title: "Print-Ready Quality",
-    description: "Every page is optimized for high-quality printing so colors come out vivid and crisp.",
-  },
-  {
-    title: "Always Updated",
-    description: "We regularly add new pages and categories so there's always something fresh to discover.",
-  },
-];
+import { defaultLocale, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
 
-export default function WhyUs() {
+export default function WhyUs({ locale = defaultLocale }: { locale?: Locale }) {
+  const dict = getDictionary(locale);
+  const f = dict.home.whyUs.features;
+
+  const features = [
+    f.coloredReference,
+    f.completelyFree,
+    f.printReady,
+    f.alwaysUpdated,
+  ];
+
   return (
     <section className="w-full max-w-[1240px] mx-auto px-6 py-16">
       {/* Section header */}
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-black text-[#0F0728] dark:text-white mb-4">
-          Why{" "}
+          {dict.home.whyUs.headingPrefix}{" "}
           <span className="bg-gradient-to-br from-purple-600 to-pink-500 bg-clip-text text-transparent">
-            KolorPaper?
+            {dict.home.whyUs.headingHighlight}
           </span>
         </h2>
         <p className="text-gray-500 dark:text-gray-400 text-lg max-w-2xl mx-auto font-medium">
-          The easiest way to find, print, and color thousands of free pages — all in one place.
+          {dict.home.whyUs.subtitle}
         </p>
       </div>
 

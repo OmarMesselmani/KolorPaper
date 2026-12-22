@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { ColoringCardData } from "@/types";
+import { defaultLocale, localizeHref, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
 function formatCount(n: number): string {
   if (n >= 1_000_000) {
@@ -21,7 +23,8 @@ let rateLimitCheckPromise: Promise<any> | null = null;
 let lastRateLimitCheckTime = 0;
 const printImageUrlCache = new Map<string, string>();
 
-export default function ColoringCard({ page, decorativeImage = false }: { page: ColoringCardData; decorativeImage?: boolean }) {
+export default function ColoringCard({ page, decorativeImage = false, locale = defaultLocale }: { page: ColoringCardData; decorativeImage?: boolean; locale?: Locale }) {
+  const dict = getDictionary(locale);
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(page.likes || 0);
   const [isPrinting, setIsPrinting] = useState(false);
@@ -286,8 +289,9 @@ export default function ColoringCard({ page, decorativeImage = false }: { page: 
       setIsNew((Date.now() - new Date(page.createdAt).getTime()) < 7 * 24 * 60 * 60 * 1000);
     }
   }, [page.createdAt]);
+  const baseHref = page.subCategorySlug ? `/${page.categorySlug}/${page.subCategorySlug}/${page.slug}` : `/${page.categorySlug}/${page.slug}`;
   return (
-    <Link href={page.subCategorySlug ? `/${page.categorySlug}/${page.subCategorySlug}/${page.slug}` : `/${page.categorySlug}/${page.slug}`} className="block bg-white dark:bg-gray-900 rounded-2xl border border-black/5 dark:border-white/5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_15px_-3px_rgba(124,58,237,0.1),0_4px_6px_-2px_rgba(124,58,237,0.05)] hover:border-purple-600/20 dark:hover:border-purple-500/30 group relative">
+    <Link href={localizeHref(baseHref, locale)} className="block bg-white dark:bg-gray-900 rounded-2xl border border-black/5 dark:border-white/5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_15px_-3px_rgba(124,58,237,0.1),0_4px_6px_-2px_rgba(124,58,237,0.05)] hover:border-purple-600/20 dark:hover:border-purple-500/30 group relative">
       <div className="w-full aspect-[3/4] overflow-hidden rounded-t-2xl bg-gray-50 dark:bg-gray-800 border-b border-black/5 dark:border-white/5 relative">
         <div className="relative w-full h-full">
           <Image
@@ -303,7 +307,7 @@ export default function ColoringCard({ page, decorativeImage = false }: { page: 
         {/* Badge (Right) */}
         {isNew && (
           <span className="absolute bottom-3 left-3 z-10 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-md bg-purple-600 text-white">
-            New
+            {dict.coloringPage.newBadge}
           </span>
         )}
       </div>

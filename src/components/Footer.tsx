@@ -2,13 +2,19 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { NavCategory } from '@/types';
+import { getLocaleFromPathname, localizeHref } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
 
 interface FooterProps {
   categories?: NavCategory[];
 }
 
 export default function Footer({ categories = [] }: FooterProps) {
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const dict = getDictionary(locale);
   // Get first 6 parent categories to display dynamically in the footer, or fall back to static list if none passed
   const popularCategories = categories.length > 0
     ? categories.filter(c => !c.parentSlug).slice(0, 5)
@@ -33,11 +39,11 @@ export default function Footer({ categories = [] }: FooterProps) {
           
           {/* Brand Info & Vision Column */}
           <div className="flex flex-col space-y-6">
-            <Link href="/" className="inline-block no-underline">
+            <Link href={localizeHref('/', locale)} className="inline-block no-underline">
               <Image src="/logoWhite.svg" alt="KolorPaper" width={220} height={44} className="h-11 w-auto object-contain" />
             </Link>
             <p className="text-purple-200/70 text-sm leading-relaxed max-w-sm">
-              Bringing colors to life! Explore KolorPaper&apos;s universe of high-quality printable coloring pages. Every page includes a beautifully colored reference to inspire your creativity.
+              {dict.footer.tagline}
             </p>
             
             {/* Social Icons */}
@@ -60,17 +66,17 @@ export default function Footer({ categories = [] }: FooterProps) {
           {/* Popular Categories Column */}
           <div className="flex flex-col space-y-6">
             <h3 className="text-white font-extrabold text-lg tracking-wider uppercase relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-10 after:h-1 after:bg-orange-500 after:rounded">
-              Popular Categories
+              {dict.footer.popularCategories}
             </h3>
             <ul className="space-y-3 p-0 m-0 list-none pt-2">
               {popularCategories.map((category) => (
                 <li key={category.id}>
                   <Link 
-                    href={category.parentSlug ? `/${category.parentSlug}/${category.slug}` : `/${category.slug}`}
+                    href={localizeHref(category.parentSlug ? `/${category.parentSlug}/${category.slug}` : `/${category.slug}`, locale)}
                     className="group text-purple-200/70 hover:text-orange-400 hover:translate-x-2 transition-all duration-300 flex items-center gap-2 text-sm font-bold no-underline"
                   >
                     <span className="text-purple-400 group-hover:text-orange-400 transition-colors duration-300 text-xs">✦</span>
-                    {category.title}
+                    {locale === 'es' && 'esTitle' in category ? (category.esTitle || category.title) : category.title}
                   </Link>
                 </li>
               ))}
@@ -80,52 +86,52 @@ export default function Footer({ categories = [] }: FooterProps) {
           {/* Quick Links Column */}
           <div className="flex flex-col space-y-6">
             <h3 className="text-white font-extrabold text-lg tracking-wider uppercase relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-10 after:h-1 after:bg-orange-500 after:rounded">
-              Quick Resources
+              {dict.footer.quickResources}
             </h3>
             <ul className="space-y-3 p-0 m-0 list-none pt-2">
               <li>
                 <Link 
-                  href="/"
+                  href={localizeHref('/', locale)}
                   className="group text-purple-200/70 hover:text-orange-400 hover:translate-x-2 transition-all duration-300 flex items-center gap-2 text-sm font-bold no-underline"
                 >
                   <span className="text-purple-400 group-hover:text-orange-400 transition-colors duration-300 text-xs">✦</span>
-                  Home Page
+                  {dict.footer.homePage}
                 </Link>
               </li>
               <li>
                 <Link 
-                  href="/categories"
+                  href={localizeHref('/categories', locale)}
                   className="group text-purple-200/70 hover:text-orange-400 hover:translate-x-2 transition-all duration-300 flex items-center gap-2 text-sm font-bold no-underline"
                 >
                   <span className="text-purple-400 group-hover:text-orange-400 transition-colors duration-300 text-xs">✦</span>
-                  All Categories
+                  {dict.footer.allCategories}
                 </Link>
               </li>
               <li>
                 <Link 
-                  href="/blog"
+                  href={localizeHref('/blog', locale)}
                   className="group text-purple-200/70 hover:text-orange-400 hover:translate-x-2 transition-all duration-300 flex items-center gap-2 text-sm font-bold no-underline"
                 >
                   <span className="text-purple-400 group-hover:text-orange-400 transition-colors duration-300 text-xs">✦</span>
-                  Blog
+                  {dict.footer.blog}
                 </Link>
               </li>
               <li>
                 <Link 
-                  href="/privacy-policy"
+                  href={localizeHref('/privacy-policy', locale)}
                   className="group text-purple-200/70 hover:text-orange-400 hover:translate-x-2 transition-all duration-300 flex items-center gap-2 text-sm font-bold no-underline"
                 >
                   <span className="text-purple-400 group-hover:text-orange-400 transition-colors duration-300 text-xs">✦</span>
-                  Privacy Policy
+                  {dict.footer.privacyPolicy}
                 </Link>
               </li>
               <li>
                 <Link 
-                  href="/terms-of-use"
+                  href={localizeHref('/terms-of-use', locale)}
                   className="group text-purple-200/70 hover:text-orange-400 hover:translate-x-2 transition-all duration-300 flex items-center gap-2 text-sm font-bold no-underline"
                 >
                   <span className="text-purple-400 group-hover:text-orange-400 transition-colors duration-300 text-xs">✦</span>
-                  Terms of Use
+                  {dict.footer.termsOfUse}
                 </Link>
               </li>
             </ul>
@@ -134,25 +140,25 @@ export default function Footer({ categories = [] }: FooterProps) {
           {/* About Column */}
           <div className="flex flex-col space-y-6">
             <h3 className="text-white font-extrabold text-lg tracking-wider uppercase relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-10 after:h-1 after:bg-orange-500 after:rounded">
-              About
+              {dict.footer.about}
             </h3>
             <ul className="space-y-3 p-0 m-0 list-none pt-2">
               <li>
                 <Link 
-                  href="/about"
+                  href={localizeHref('/about', locale)}
                   className="group text-purple-200/70 hover:text-orange-400 hover:translate-x-2 transition-all duration-300 flex items-center gap-2 text-sm font-bold no-underline"
                 >
                   <span className="text-purple-400 group-hover:text-orange-400 transition-colors duration-300 text-xs">✦</span>
-                  About Us
+                  {dict.footer.aboutUs}
                 </Link>
               </li>
               <li>
                 <Link 
-                  href="/contact"
+                  href={localizeHref('/contact', locale)}
                   className="group text-purple-200/70 hover:text-orange-400 hover:translate-x-2 transition-all duration-300 flex items-center gap-2 text-sm font-bold no-underline"
                 >
                   <span className="text-purple-400 group-hover:text-orange-400 transition-colors duration-300 text-xs">✦</span>
-                  Contact Us
+                  {dict.footer.contactUs}
                 </Link>
               </li>
             </ul>
@@ -165,7 +171,7 @@ export default function Footer({ categories = [] }: FooterProps) {
         {/* Footer Bottom Bar */}
         <div className="py-8 flex justify-center items-center">
           <p className="text-purple-200 text-xs text-center m-0 font-medium font-sans">
-            &copy; {new Date().getFullYear()} <span className="text-white font-bold">KolorPaper</span>. All Rights Reserved.
+            &copy; {new Date().getFullYear()} <span className="text-white font-bold">KolorPaper</span>. {dict.footer.rights}
           </p>
         </div>
       </div>

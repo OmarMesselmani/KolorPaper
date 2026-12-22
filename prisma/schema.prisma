@@ -25,10 +25,27 @@ model Category {
 
   parent   Category?      @relation("CategoryParent", fields: [parentSlug], references: [slug])
   children Category[]     @relation("CategoryParent")
-  pages    ColoringPage[] @relation("CategoryPages")
-  subPages ColoringPage[] @relation("SubCategoryPages")
+  pages        ColoringPage[]        @relation("CategoryPages")
+  subPages     ColoringPage[]        @relation("SubCategoryPages")
+  translations CategoryTranslation[]
 
   @@index([parentSlug])
+}
+
+model CategoryTranslation {
+  id          String   @id @default(cuid())
+  categoryId  String
+  locale      String
+  title       String
+  description String?
+  imageAlt    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, locale])
+  @@index([locale])
 }
 
 model ColoringPage {
@@ -53,13 +70,31 @@ model ColoringPage {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
-  category    Category  @relation("CategoryPages", fields: [categorySlug], references: [slug])
-  subCategory Category? @relation("SubCategoryPages", fields: [subCategorySlug], references: [slug])
-  pageViews   PageView[]
+  category     Category                  @relation("CategoryPages", fields: [categorySlug], references: [slug])
+  subCategory  Category?                 @relation("SubCategoryPages", fields: [subCategorySlug], references: [slug])
+  pageViews    PageView[]
+  translations ColoringPageTranslation[]
 
   @@index([categorySlug])
   @@index([subCategorySlug])
   @@index([published])
+}
+
+model ColoringPageTranslation {
+  id          String   @id @default(cuid())
+  pageId      String
+  locale      String
+  title       String
+  description String?
+  imageAlt    String?
+  tags        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  page ColoringPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, locale])
+  @@index([locale])
 }
 
 model ContactMessage {
@@ -113,7 +148,25 @@ model BlogPost {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
+  translations BlogPostTranslation[]
+
   @@index([published])
+}
+
+model BlogPostTranslation {
+  id        String   @id @default(cuid())
+  postId    String
+  locale    String
+  title     String
+  excerpt   String?
+  content   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  post BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, locale])
+  @@index([locale])
 }
 
 model Tag {
@@ -125,4 +178,22 @@ model Tag {
   imageUrl    String?  // Optional image URL
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  translations TagTranslation[]
+}
+
+model TagTranslation {
+  id          String   @id @default(cuid())
+  tagId       String
+  locale      String
+  title       String?
+  description String?
+  h2          String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([tagId, locale])
+  @@index([locale])
 }

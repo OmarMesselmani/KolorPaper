@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { getLocaleFromPathname } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
 
 interface LikeButtonProps {
   slug: string;
@@ -8,6 +11,8 @@ interface LikeButtonProps {
 }
 
 export default function LikeButton({ slug, initialLikes = 0 }: LikeButtonProps) {
+  const pathname = usePathname();
+  const dict = getDictionary(getLocaleFromPathname(pathname));
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(initialLikes);
 
@@ -126,7 +131,7 @@ export default function LikeButton({ slug, initialLikes = 0 }: LikeButtonProps) 
       <span
         className={`text-base font-semibold ml-2.5 transition-colors duration-300 ${liked ? 'text-red-500' : 'text-gray-700 dark:text-gray-300'}`}
       >
-        {liked ? 'Liked' : 'Like'} ({likesCount.toLocaleString()})
+        {liked ? dict.coloringPage.liked : dict.coloringPage.like} ({likesCount.toLocaleString()})
       </span>
     </button>
   );

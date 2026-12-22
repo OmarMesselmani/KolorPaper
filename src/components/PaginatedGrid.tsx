@@ -3,8 +3,11 @@ import { useState } from "react";
 import { ColoringCardData } from "@/types";
 import ColoringCard from "./ColoringCard";
 import LoadMore from "./LoadMore";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default function PaginatedGrid({ pages, columns = 5 }: { pages: ColoringCardData[], columns?: 4 | 5 }) {
+export default function PaginatedGrid({ pages, columns = 5, locale = defaultLocale }: { pages: ColoringCardData[], columns?: 4 | 5, locale?: Locale }) {
+  const dict = getDictionary(locale);
   const itemsPerPage = 16;
   const [visibleCount, setVisibleCount] = useState(itemsPerPage);
 
@@ -26,7 +29,7 @@ export default function PaginatedGrid({ pages, columns = 5 }: { pages: ColoringC
           
           return (
             <div key={page.id} className={hideOnDesktop ? "md:hidden" : ""}>
-              <ColoringCard page={page} />
+              <ColoringCard page={page} locale={locale} />
             </div>
           );
         })}
@@ -35,7 +38,7 @@ export default function PaginatedGrid({ pages, columns = 5 }: { pages: ColoringC
       {hasMore && (
         <LoadMore 
           onClick={loadMore} 
-          label="See More..." 
+          label={dict.home.seeMore} 
         />
       )}
       {!hasMore && <div className="pb-16"></div>}

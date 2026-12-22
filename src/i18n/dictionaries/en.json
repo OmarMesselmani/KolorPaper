@@ -1,0 +1,135 @@
+{
+  "nav": {
+    "home": "Home",
+    "categories": "Categories",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "searchPlaceholder": "Search coloring pages..."
+  },
+  "hero": {
+    "titlePrefix": "Print, color,",
+    "titleHighlight": "smile.",
+    "subtitle": "Every coloring page includes a colored example and a printable outline, making coloring easier and more fun.",
+    "imageAlt": "Free printable coloring pages for kids and adults - KolorPaper"
+  },
+  "home": {
+    "exploreThemes": "Explore Coloring Themes",
+    "seeAllCategories": "See All Categories",
+    "startJourney": "Start Your Coloring Journey",
+    "tabs": {
+      "newest": "Newest",
+      "downloads": "Most Downloaded",
+      "likes": "Most Liked"
+    },
+    "seeMore": "See More...",
+    "stats": {
+      "coloringPages": "Coloring Pages",
+      "views": "Views",
+      "free": "Free",
+      "downloads": "Downloads"
+    },
+    "whyUs": {
+      "headingPrefix": "Why",
+      "headingHighlight": "KolorPaper?",
+      "subtitle": "The easiest way to find, print, and color thousands of free pages — all in one place.",
+      "features": {
+        "coloredReference": {
+          "title": "Colored Reference",
+          "description": "Every page comes with a beautifully colored example to inspire your creativity."
+        },
+        "completelyFree": {
+          "title": "Completely Free",
+          "description": "All coloring pages are 100% free to download and print — no hidden fees, no subscriptions."
+        },
+        "printReady": {
+          "title": "Print-Ready Quality",
+          "description": "Every page is optimized for high-quality printing so colors come out vivid and crisp."
+        },
+        "alwaysUpdated": {
+          "title": "Always Updated",
+          "description": "We regularly add new pages and categories so there's always something fresh to discover."
+        }
+      }
+    }
+  },
+  "coloringPage": {
+    "print": "Print",
+    "preparing": "Preparing...",
+    "downloadPdf": "Download PDF",
+    "pleaseWait": "Please wait...",
+    "like": "Like",
+    "liked": "Liked",
+    "difficulty": "Difficulty",
+    "ageGroup": "Age Group",
+    "style": "Style",
+    "share": "Share with Friends",
+    "relatedSheets": "Related Sheets",
+    "tags": "Tags",
+    "seeMore": "See More",
+    "copyLink": "Copy Link",
+    "copied": "Copied!",
+    "newBadge": "New"
+  },
+  "filters": {
+    "title": "Filters",
+    "clear": "Clear Filters",
+    "done": "Done",
+    "difficulty": "Difficulty",
+    "ageGroup": "Age Group",
+    "style": "Style",
+    "difficulties": {
+      "very easy": "Very Easy",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "very hard": "Very Hard"
+    },
+    "ageGroups": {
+      "kids": "Kids",
+      "adults": "Adult",
+      "adult": "Adult",
+      "toddler": "Toddler",
+      "preschool": "Preschool"
+    },
+    "styles": {
+      "cartoon": "Cartoon",
+      "kawaii": "Kawaii",
+      "chibi": "Chibi",
+      "cute": "Cute",
+      "realistic": "Realistic",
+      "mandala": "Mandala",
+      "anime": "Anime"
+    }
+  },
+  "category": {
+    "allCategories": "All Categories",
+    "subcategories": "Subcategories",
+    "coloringPages": "Coloring Pages",
+    "relatedTopics": "Related Topics",
+    "pagesCount": "({count}) pages",
+    "noDrawings": "No drawings found matching your filters in this category."
+  },
+  "search": {
+    "title": "Search",
+    "resultsFor": "Search results for \"{query}\"",
+    "filteredResults": "Filtered Results",
+    "noResults": "No results found.",
+    "adjustFilters": "Try adjusting your filters or search term.",
+    "startPrompt": "Start your search",
+    "startHint": "Type a search term above or click the Filter button to browse."
+  },
+  "footer": {
+    "tagline": "Bringing colors to life! Explore KolorPaper's universe of high-quality printable coloring pages. Every page includes a beautifully colored reference to inspire your creativity.",
+    "popularCategories": "Popular Categories",
+    "quickResources": "Quick Resources",
+    "about": "About",
+    "homePage": "Home Page",
+    "allCategories": "All Categories",
+    "blog": "Blog",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms of Use",
+    "aboutUs": "About Us",
+    "contactUs": "Contact Us",
+    "rights": "All Rights Reserved."
+  }
+}

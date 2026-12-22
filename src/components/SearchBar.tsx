@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { getLocaleFromPathname, localizeHref } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
 
 interface SearchBarProps {
   onSearch?: () => void;
@@ -17,6 +19,9 @@ interface SearchResult {
 
 export default function SearchBar({ onSearch }: SearchBarProps) {
   const router = useRouter();
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const dict = getDictionary(locale);
   const [query, setQuery] = useState('');
   const [isFocused, setIsFocused] = useState(false);
   const [results, setResults] = useState<SearchResult | null>(null);
@@ -90,7 +95,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
       <input 
         type="text" 
         className="w-full py-2.5 pr-11 pl-11 bg-white dark:bg-gray-900 border border-purple-600/10 dark:border-white/10 rounded-full font-inherit text-[0.95rem] text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all duration-300 shadow-sm focus:outline-none focus:border-purple-600 dark:focus:border-purple-500 focus:shadow-[0_10px_15px_-3px_rgba(124,58,237,0.1),0_4px_6px_-2px_rgba(124,58,237,0.05)] dark:focus:shadow-[0_10px_15px_-3px_rgba(168,85,247,0.15)] focus:-translate-y-[1px]"
-        placeholder="Search for coloring pages..." 
+        placeholder={dict.nav.searchPlaceholder} 
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onFocus={() => setIsFocused(true)}
@@ -136,7 +141,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
                 {results.categories.map((cat) => (
                   <Link 
                     key={cat.slug} 
-                    href={cat.parentSlug ? `/${cat.parentSlug}/${cat.slug}` : `/${cat.slug}`}
+                    href={localizeHref(cat.parentSlug ? `/${cat.parentSlug}/${cat.slug}` : `/${cat.slug}`, locale)}
                     onClick={() => setIsFocused(false)}
                     className="flex items-center px-4 py-2 hover:bg-purple-50 dark:hover:bg-purple-900/20 text-black dark:text-white hover:text-purple-600 dark:hover:text-purple-400 text-sm transition-colors"
                   >

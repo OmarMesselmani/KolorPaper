@@ -4,9 +4,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 import { ColoringCardData } from '@/types';
+import { defaultLocale, localizeHref, type Locale } from '@/i18n/config';
 
 interface RelatedCardProps {
   page: ColoringCardData;
+  locale?: Locale;
 }
 
 function formatCount(n: number): string {
@@ -21,11 +23,12 @@ function formatCount(n: number): string {
   return String(n);
 }
 
-export default function RelatedCard({ page }: RelatedCardProps) {
+export default function RelatedCard({ page, locale = defaultLocale }: RelatedCardProps) {
   const [imgSrc, setImgSrc] = useState(page.thumbnailUrl);
-  const href = page.subCategorySlug
+  const baseHref = page.subCategorySlug
     ? `/${page.categorySlug}/${page.subCategorySlug}/${page.slug}`
     : `/${page.categorySlug}/${page.slug}`;
+  const href = localizeHref(baseHref, locale);
 
   return (
     <Link

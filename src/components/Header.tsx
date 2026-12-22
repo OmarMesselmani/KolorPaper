@@ -37,9 +37,9 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
 
           <SearchBar />
 
-          <div className="flex items-center gap-4 sm:gap-6 order-2 sm:order-none">
+          <div className="flex items-center gap-3 sm:gap-4 order-2 sm:order-none">
+            <LanguageSwitcher />
             <DarkModeToggle />
-            {/* <LanguageSwitcher /> */}
           </div>
         </div>
       </div>

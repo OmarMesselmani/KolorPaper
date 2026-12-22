@@ -1,6 +1,9 @@
 import { prisma } from "@/lib/db";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export default async function StatsBar() {
+export default async function StatsBar({ locale = defaultLocale }: { locale?: Locale }) {
+  const dict = getDictionary(locale);
   let statsData = { totalPages: 0, totalViews: 0, totalDownloads: 0 };
   
   try {
@@ -34,10 +37,10 @@ export default async function StatsBar() {
   };
 
   const stats = [
-    { value: formatCount(statsData.totalPages), label: "Coloring Pages" },
-    { value: formatCount(statsData.totalViews), label: "Views" },
-    { value: "100%",   label: "Free" },
-    { value: formatCount(statsData.totalDownloads), label: "Downloads" },
+    { value: formatCount(statsData.totalPages), label: dict.home.stats.coloringPages },
+    { value: formatCount(statsData.totalViews), label: dict.home.stats.views },
+    { value: "100%",   label: dict.home.stats.free },
+    { value: formatCount(statsData.totalDownloads), label: dict.home.stats.downloads },
   ];
 
   return (

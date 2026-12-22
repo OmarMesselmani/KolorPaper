@@ -7,14 +7,11 @@ import HomeCategoriesCarousel from "@/components/HomeCategoriesCarousel";
 import WhyUs from "@/components/WhyUs";
 import LatestPosts from "@/components/LatestPosts";
 
+import { buildAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kolorpaper.com';
-
 export const metadata: Metadata = {
-  alternates: {
-    canonical: siteUrl,
-  },
+  alternates: buildAlternates('/', 'en'),
 };
 
 export const dynamic = "force-dynamic";

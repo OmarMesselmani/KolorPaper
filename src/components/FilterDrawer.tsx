@@ -3,12 +3,16 @@
 import { useState } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import SearchFilters from './SearchFilters';
+import { getLocaleFromPathname } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
 
 export default function FilterDrawer() {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const dict = getDictionary(locale);
 
   const currentDifficulty = searchParams.get('difficulty') || '';
   const currentAgeGroup = searchParams.get('ageGroup') || '';
@@ -45,14 +49,14 @@ export default function FilterDrawer() {
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
-            Clear Filters
+            {dict.filters.clear}
           </>
         ) : (
           <>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
             </svg>
-            Filters
+            {dict.filters.title}
           </>
         )}
       </button>

@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { getLocaleFromPathname } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
 interface PrintButtonProps {
   slug: string;
   imageUrl: string;
@@ -8,6 +11,8 @@ interface PrintButtonProps {
 }
 
 export default function PrintButton({ slug, imageUrl, title }: PrintButtonProps) {
+  const pathname = usePathname();
+  const dict = getDictionary(getLocaleFromPathname(pathname));
   const [loading, setLoading] = useState(false);
   const [isRateLimited, setIsRateLimited] = useState(false);
   const [nextAvailableTime, setNextAvailableTime] = useState<string | null>(null);
@@ -174,7 +179,7 @@ export default function PrintButton({ slug, imageUrl, title }: PrintButtonProps)
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3"></circle>
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
-          <span className="font-semibold text-sm sm:text-base">Preparing...</span>
+          <span className="font-semibold text-sm sm:text-base">{dict.coloringPage.preparing}</span>
         </div>
       ) : (
         <div className="flex items-center gap-2">
@@ -193,7 +198,7 @@ export default function PrintButton({ slug, imageUrl, title }: PrintButtonProps)
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          <span className="font-semibold text-sm sm:text-base">Print</span>
+          <span className="font-semibold text-sm sm:text-base">{dict.coloringPage.print}</span>
         </div>
       )}
     </button>

@@ -3,11 +3,18 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { NavCategory } from '@/types';
+import { getLocaleFromPathname, localizeHref } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
 import SearchBar from './SearchBar';
 import DarkModeToggle from './DarkModeToggle';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function NavMenu({ categories }: { categories: NavCategory[] }) {
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const dict = getDictionary(locale);
   const [isOpen, setIsOpen] = useState(false);
   const [expandedCats, setExpandedCats] = useState<string[]>([]);
   const [mounted, setMounted] = useState(false);
@@ -83,10 +90,11 @@ export default function NavMenu({ categories }: { categories: NavCategory[] }) {
           >
             <div className="p-6 border-b border-purple-600/10 dark:border-white/10 flex justify-between items-center bg-white dark:bg-gray-900 sticky top-0 z-10">
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-extrabold bg-gradient-to-br from-purple-600 to-pink-500 bg-clip-text text-transparent">Categories</h2>
+                <h2 className="text-xl font-extrabold bg-gradient-to-br from-purple-600 to-pink-500 bg-clip-text text-transparent">{dict.nav.categories}</h2>
               </div>
               <div className="flex items-center gap-2">
-                <div className="sm:hidden flex items-center">
+                <div className="sm:hidden flex items-center gap-2">
+                  <LanguageSwitcher onSelectLanguage={() => setIsOpen(false)} />
                   <DarkModeToggle />
                 </div>
                 <button 
@@ -111,11 +119,11 @@ export default function NavMenu({ categories }: { categories: NavCategory[] }) {
               </div>
 
               <Link
-                href="/"
+                href={localizeHref('/', locale)}
                 className="flex items-center gap-4 px-4 py-3.5 hover:bg-purple-600/5 dark:hover:bg-purple-500/10 hover:text-purple-600 dark:hover:text-purple-400 rounded-2xl transition-all font-bold text-gray-700 dark:text-gray-300 group"
                 onClick={() => setIsOpen(false)}
               >
-                Home
+                {dict.nav.home}
               </Link>
 
 
@@ -134,11 +142,11 @@ export default function NavMenu({ categories }: { categories: NavCategory[] }) {
                   <div key={category.id} className="space-y-1">
                     <div className="flex items-center justify-between group">
                       <Link
-                        href={`/${category.slug}`}
+                        href={localizeHref(`/${category.slug}`, locale)}
                         className="flex-1 flex items-center gap-4 px-4 py-3.5 hover:bg-purple-600/5 dark:hover:bg-purple-500/10 hover:text-purple-600 dark:hover:text-purple-400 rounded-2xl transition-all font-bold text-gray-700 dark:text-gray-300"
                         onClick={() => setIsOpen(false)}
                       >
-                        {category.title}
+                        {locale === 'es' ? (category.esTitle || category.title) : category.title}
                       </Link>
                       {subCats.length > 0 && (
                         <button 
@@ -158,11 +166,11 @@ export default function NavMenu({ categories }: { categories: NavCategory[] }) {
                         {subCats.map(sub => (
                           <Link
                             key={sub.id}
-                            href={`/${sub.parentSlug}/${sub.slug}`}
+                            href={localizeHref(`/${sub.parentSlug}/${sub.slug}`, locale)}
                             className="block px-4 py-2.5 text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-600/5 dark:hover:bg-purple-500/10 rounded-xl transition-all"
                             onClick={() => setIsOpen(false)}
                           >
-                            {sub.title}
+                            {locale === 'es' ? (sub.esTitle || sub.title) : sub.title}
                           </Link>
                         ))}
                       </div>

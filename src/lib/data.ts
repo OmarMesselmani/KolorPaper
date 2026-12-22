@@ -375,15 +375,15 @@ export const cachedGetAllCustomTagNames = cache(getAllCustomTagNames);
 
 // ── Sitemap-optimised queries (minimal columns, no caching needed) ──
 
-type SitemapCategory = { slug: string; parentSlug: string | null; updatedAt: Date };
-type SitemapPage = { slug: string; categorySlug: string; subCategorySlug: string | null; updatedAt: Date; imageUrl: string };
+type SitemapCategory = { id: string; slug: string; parentSlug: string | null; updatedAt: Date };
+type SitemapPage = { id: string; slug: string; categorySlug: string; subCategorySlug: string | null; updatedAt: Date; imageUrl: string };
 type SitemapPost = { slug: string; updatedAt: Date };
 type SitemapTag = { name: string; updatedAt: Date };
 
 export async function getSitemapCategories(): Promise<SitemapCategory[]> {
   try {
     return await prisma.category.findMany({
-      select: { slug: true, parentSlug: true, updatedAt: true },
+      select: { id: true, slug: true, parentSlug: true, updatedAt: true },
       orderBy: { sortOrder: "asc" },
     });
   } catch (error) {
@@ -397,6 +397,7 @@ export async function getSitemapColoringPages(): Promise<SitemapPage[]> {
     return await prisma.coloringPage.findMany({
       where: { published: true },
       select: {
+        id: true,
         slug: true,
         categorySlug: true,
         subCategorySlug: true,

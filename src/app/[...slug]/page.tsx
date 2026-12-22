@@ -17,6 +17,7 @@ import CopyLinkButton from "@/components/CopyLinkButton";
 import ColoringImagePreview from "@/components/ColoringImagePreview";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { buildAlternates } from "@/lib/seo";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kolorpaper.com';
 
@@ -39,16 +40,15 @@ export async function generateMetadata({
   ]);
 
   if (coloringPage) {
-    const url = `${siteUrl}/${slug.join('/')}`;
+    const path = `/${slug.join('/')}`;
+    const url = `${siteUrl}${path}`;
     const title = `${coloringPage.title}`;
     const description = coloringPage.description || `Download and print this free ${coloringPage.title} coloring page for kids.`;
     const imageUrl = coloringPage.imageUrl;
     return {
       title,
       description,
-      alternates: {
-        canonical: url,
-      },
+      alternates: buildAlternates(path, 'en'),
       robots: hasFilters ? { index: false, follow: true } : undefined,
       openGraph: {
         title,
@@ -73,15 +73,14 @@ export async function generateMetadata({
   }
 
   if (category) {
-    const url = `${siteUrl}/${slug.join('/')}`;
+    const path = `/${slug.join('/')}`;
+    const url = `${siteUrl}${path}`;
     const title = `${category.title} Coloring Pages`;
     const description = category.description || `Explore our collection of free printable ${category.title} coloring pages for kids and adults. Download high-quality coloring sheets.`;
     return {
       title,
       description,
-      alternates: {
-        canonical: url,
-      },
+      alternates: buildAlternates(path, 'en'),
       robots: hasFilters ? { index: false, follow: true } : undefined,
       openGraph: {
         title,

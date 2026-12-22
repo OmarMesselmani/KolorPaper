@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Category } from "@/types";
+import { defaultLocale, localizeHref, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
 function formatCount(n: number): string {
   if (n >= 1_000_000) {
@@ -17,12 +19,14 @@ function formatCount(n: number): string {
   return String(n);
 }
 
-export default function CategoryCard({ category, index = 0 }: { category: Category; index?: number }) {
+export default function CategoryCard({ category, index = 0, locale = defaultLocale }: { category: Category; index?: number; locale?: Locale }) {
+  const dict = getDictionary(locale);
   // Determine badge: first 3 are "New", top downloads get "Popular"
   const badge: "Popular" | null =
     (category.downloads ?? 0) >= 800 ? "Popular" : null;
 
-  const href = category.parentSlug ? `/${category.parentSlug}/${category.slug}` : `/${category.slug}`;
+  const baseHref = category.parentSlug ? `/${category.parentSlug}/${category.slug}` : `/${category.slug}`;
+  const href = localizeHref(baseHref, locale);
 
   const pageCount = category._count?.subPages ?? 0;
 
@@ -227,7 +231,7 @@ export default function CategoryCard({ category, index = 0 }: { category: Catego
           {category.title}
         </h3>
         <p className={`text-xs sm:text-sm font-medium text-purple-700 dark:text-purple-300 text-center ${hasStats ? 'mb-1.5 sm:mb-3' : 'mb-0'}`}>
-          ({pageCount}) pages
+          {dict.category.pagesCount.replace('{count}', String(pageCount))}
         </p>
 
         {/* Stats row */}

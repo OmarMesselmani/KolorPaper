@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import DeleteConfirmModal from "@/components/DeleteConfirmModal";
+import TranslationEditor from "./TranslationEditor";
 import { getErrorMessage } from "@/lib/error";
 
 interface AdminPagesProps {
@@ -84,6 +85,7 @@ export default function AdminPages({ token }: AdminPagesProps) {
   const [published, setPublished] = useState(true);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [pageToDelete, setPageToDelete] = useState<string | null>(null);
+  const [translatingPage, setTranslatingPage] = useState<Page | null>(null);
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "/api";
   const [uploadingField, setUploadingField] = useState<string | null>(null);
@@ -859,6 +861,13 @@ export default function AdminPages({ token }: AdminPagesProps) {
                       </td>
                       <td className="py-4 text-center">
                         <div className="flex items-center justify-center gap-1.5">
+                          <button
+                            onClick={() => setTranslatingPage(page)}
+                            className="px-2 py-1.5 bg-white/5 hover:bg-yellow-500/20 hover:text-yellow-400 border border-white/10 rounded-lg text-[10px] font-black text-gray-400 transition-colors cursor-pointer"
+                            title="Spanish Translation (ES)"
+                          >
+                            ES
+                          </button>
                           <button onClick={() => handleEdit(page)} className="p-1.5 bg-white/5 hover:bg-white/10 hover:text-purple-400 border border-white/10 rounded-lg text-gray-400 transition-colors cursor-pointer" title="Edit">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
                               <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.83 18.291a8.9 8.9 0 0 1-3.064 1.983L3 20.782l.497-3.078a8.9 8.9 0 0 1 1.984-3.064L16.863 4.487Zm0 0L19.5 7.125" />
@@ -910,6 +919,19 @@ export default function AdminPages({ token }: AdminPagesProps) {
           setShowDeleteModal(false);
           setPageToDelete(null);
         }}
+      />
+
+      <TranslationEditor
+        isOpen={!!translatingPage}
+        onClose={() => setTranslatingPage(null)}
+        token={token}
+        entityType="page"
+        entityId={translatingPage?.id || ""}
+        locale="es"
+        originalTitle={translatingPage?.title || ""}
+        originalDescription={translatingPage?.description}
+        originalImageAlt={translatingPage?.imageAlt}
+        onSaved={(msg) => setSuccess(msg)}
       />
     </div>
   );

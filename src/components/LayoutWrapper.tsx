@@ -6,6 +6,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import BackToTop from "./BackToTop";
 import type { NavCategory } from "@/types";
+import { getLocaleFromPathname } from "@/i18n/config";
 
 export default function LayoutWrapper({
   children,
@@ -16,12 +17,16 @@ export default function LayoutWrapper({
 }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
+  const locale = getLocaleFromPathname(pathname);
 
   useEffect(() => {
     try {
       sessionStorage.removeItem('kolorpaper_auto_reload_on_error');
     } catch {}
-  }, [pathname]);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale;
+    }
+  }, [pathname, locale]);
 
   if (isAdmin) {
     return <>{children}</>;

@@ -4,22 +4,25 @@ import { useState, useMemo, useEffect } from "react";
 import { ColoringCardData } from "@/types";
 import ColoringCard from "./ColoringCard";
 import LoadMore from "./LoadMore";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
 interface HomePagesGridProps {
   newest: ColoringCardData[];
   mostDownloaded: ColoringCardData[];
   mostLiked: ColoringCardData[];
+  locale?: Locale;
 }
 
 type Tab = "newest" | "downloads" | "likes";
 
-const tabs: { key: Tab; label: string }[] = [
-  { key: "newest", label: "Newest" },
-  { key: "downloads", label: "Most Downloaded" },
-  { key: "likes", label: "Most Liked" },
-];
-
-export default function HomePagesGrid({ newest, mostDownloaded, mostLiked }: HomePagesGridProps) {
+export default function HomePagesGrid({ newest, mostDownloaded, mostLiked, locale = defaultLocale }: HomePagesGridProps) {
+  const dict = getDictionary(locale);
+  const tabs: { key: Tab; label: string }[] = [
+    { key: "newest", label: dict.home.tabs.newest },
+    { key: "downloads", label: dict.home.tabs.downloads },
+    { key: "likes", label: dict.home.tabs.likes },
+  ];
   const [activeTab, setActiveTab] = useState<Tab>("newest");
   const [step, setStep] = useState(12);
   const [visibleCount, setVisibleCount] = useState(12);
@@ -55,7 +58,7 @@ export default function HomePagesGrid({ newest, mostDownloaded, mostLiked }: Hom
   return (
     <div className="max-w-[1240px] mx-auto px-6 mt-16 sm:mt-24 transition-all duration-300">
       <h2 className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-br from-purple-600 to-pink-500 bg-clip-text text-transparent text-center pb-2 mb-6">
-        Start Your Coloring Journey
+        {dict.home.startJourney}
       </h2>
       <div className="flex items-center justify-center gap-1 mb-8 border-b border-black/5 dark:border-white/5">
         {tabs.map((tab) => (
@@ -74,14 +77,14 @@ export default function HomePagesGrid({ newest, mostDownloaded, mostLiked }: Hom
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-8 pb-8">
         {visible.map((page) => (
-          <ColoringCard key={page.id} page={page} />
+          <ColoringCard key={page.id} page={page} locale={locale} />
         ))}
       </div>
 
       {hasMore && (
         <LoadMore 
           onClick={() => setVisibleCount(prev => Math.min(prev + step, sorted.length, MAX_CARDS))} 
-          label="See More..." 
+          label={dict.home.seeMore} 
         />
       )}
     </div>

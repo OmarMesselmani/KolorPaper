@@ -5,35 +5,104 @@ import {
   getSitemapBlogPosts,
   getSitemapTags,
 } from '@/lib/data';
+import { getTranslatedEntityIds } from '@/lib/i18n-data';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kolorpaper.com';
 
   // Fetch all dynamic data in parallel; individual helpers already catch errors
   // and return [] on failure, so one broken source won't crash the whole sitemap.
-  const [categories, pages, blogPosts, tags] = await Promise.all([
+  const [categories, pages, blogPosts, tags, esTranslated] = await Promise.all([
     getSitemapCategories(),
     getSitemapColoringPages(),
     getSitemapBlogPosts(),
     getSitemapTags(),
+    getTranslatedEntityIds('es'),
   ] as const);
 
-  const categoryEntries: MetadataRoute.Sitemap = categories.map((cat) => ({
-    url: cat.parentSlug ? `${siteUrl}/${cat.parentSlug}/${cat.slug}` : `${siteUrl}/${cat.slug}`,
-    lastModified: cat.updatedAt,
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }));
+  const categoryEntries: MetadataRoute.Sitemap = categories.map((cat) => {
+    const path = cat.parentSlug ? `/${cat.parentSlug}/${cat.slug}` : `/${cat.slug}`;
+    const hasEs = esTranslated.categoryIds.has(cat.id);
+    return {
+      url: `${siteUrl}${path}`,
+      lastModified: cat.updatedAt,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+      ...(hasEs
+        ? {
+            alternates: {
+              languages: {
+                en: `${siteUrl}${path}`,
+                es: `${siteUrl}/es${path}`,
+              },
+            },
+          }
+        : {}),
+    };
+  });
 
-  const pageEntries: MetadataRoute.Sitemap = pages.map((page) => ({
-    url: page.subCategorySlug
-      ? `${siteUrl}/${page.categorySlug}/${page.subCategorySlug}/${page.slug}`
-      : `${siteUrl}/${page.categorySlug}/${page.slug}`,
-    lastModified: page.updatedAt,
-    changeFrequency: 'monthly',
-    priority: 0.6,
-    images: [page.imageUrl],
-  }));
+  const esCategoryEntries: MetadataRoute.Sitemap = categories
+    .filter((cat) => esTranslated.categoryIds.has(cat.id))
+    .map((cat) => {
+      const path = cat.parentSlug ? `/${cat.parentSlug}/${cat.slug}` : `/${cat.slug}`;
+      return {
+        url: `${siteUrl}/es${path}`,
+        lastModified: cat.updatedAt,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+        alternates: {
+          languages: {
+            en: `${siteUrl}${path}`,
+            es: `${siteUrl}/es${path}`,
+          },
+        },
+      };
+    });
+
+  const pageEntries: MetadataRoute.Sitemap = pages.map((page) => {
+    const path = page.subCategorySlug
+      ? `/${page.categorySlug}/${page.subCategorySlug}/${page.slug}`
+      : `/${page.categorySlug}/${page.slug}`;
+    const hasEs = esTranslated.pageIds.has(page.id);
+    return {
+      url: `${siteUrl}${path}`,
+      lastModified: page.updatedAt,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      images: [page.imageUrl],
+      ...(hasEs
+        ? {
+            alternates: {
+              languages: {
+                en: `${siteUrl}${path}`,
+                es: `${siteUrl}/es${path}`,
+              },
+            },
+          }
+        : {}),
+    };
+  });
+
+  const esPageEntries: MetadataRoute.Sitemap = pages
+    .filter((page) => esTranslated.pageIds.has(page.id))
+    .map((page) => {
+      const path = page.subCategorySlug
+        ? `/${page.categorySlug}/${page.subCategorySlug}/${page.slug}`
+        : `/${page.categorySlug}/${page.slug}`;
+      return {
+        url: `${siteUrl}/es${path}`,
+        lastModified: page.updatedAt,
+        changeFrequency: 'monthly',
+        priority: 0.6,
+        images: [page.imageUrl],
+        alternates: {
+          languages: {
+            en: `${siteUrl}${path}`,
+            es: `${siteUrl}/es${path}`,
+          },
+        },
+      };
+    });
 
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
@@ -55,6 +124,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1.0,
+      alternates: {
+        languages: {
+          en: siteUrl,
+          es: `${siteUrl}/es`,
+        },
+      },
+    },
+    {
+      url: `${siteUrl}/es`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: siteUrl,
+          es: `${siteUrl}/es`,
+        },
+      },
     },
     {
       url: `${siteUrl}/blog`,
@@ -87,7 +174,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     ...categoryEntries,
+    ...esCategoryEntries,
     ...pageEntries,
+    ...esPageEntries,
     ...blogEntries,
     ...tagEntries,
   ];
