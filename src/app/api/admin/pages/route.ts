@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { stripHtml, sanitizeSlug } from "@/lib/sanitize";
+import { getTranslationSettings, translateToLocales, getTargetLocales, type TranslatableFields } from "@/lib/translate";
+import type { Locale } from "@/i18n/config";
 
 export async function POST(req: NextRequest) {
   try {
@@ -49,6 +51,37 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // Auto-translate title, description, and imageAlt into ALL active non-default locales
+    // BEFORE saving the page. Slug and tags are intentionally kept in English.
+    let translations: Array<{ locale: Locale } & TranslatableFields> = [];
+    const targetLocales = getTargetLocales();
+    const { apiKey, autoTranslateEnabled } = await getTranslationSettings();
+    if (autoTranslateEnabled && targetLocales.length > 0) {
+      if (!apiKey) {
+        return NextResponse.json(
+          { error: "Auto-translation is enabled, but no Gemini API key is saved in Admin Settings." },
+          { status: 400 }
+        );
+      }
+      try {
+        translations = await translateToLocales(
+          {
+            title: cleanTitle,
+            description: cleanDescription,
+            imageAlt: cleanImageAlt,
+          },
+          apiKey,
+          targetLocales
+        );
+      } catch (trError) {
+        const message = trError instanceof Error ? trError.message : "Translation failed";
+        return NextResponse.json(
+          { error: `Auto-translation failed; page was NOT published. (${message})` },
+          { status: 502 }
+        );
+      }
+    }
+
     const page = await prisma.coloringPage.create({
       data: {
         title: cleanTitle,
@@ -64,11 +97,30 @@ export async function POST(req: NextRequest) {
         ageGroup: cleanAgeGroup,
         style: cleanStyle,
         tags: stringifiedTags,
-        published: published !== undefined ? published : true
+        published: published !== undefined ? published : true,
+        ...(translations.length > 0
+          ? {
+              translations: {
+                create: translations.map((tr) => ({
+                  locale: tr.locale,
+                  title: stripHtml(tr.title).substring(0, 150),
+                  description: tr.description
+                    ? stripHtml(tr.description).substring(0, 1000)
+                    : null,
+                  imageAlt: tr.imageAlt
+                    ? stripHtml(tr.imageAlt).substring(0, 250)
+                    : null,
+                })),
+              },
+            }
+          : {}),
       }
     });
 
-    return NextResponse.json(page, { status: 201 });
+    return NextResponse.json(
+      { ...page, translatedLocales: translations.map((t) => t.locale) },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("Error creating page:", error);
     return NextResponse.json({ error: "Failed to create page" }, { status: 500 });

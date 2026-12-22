@@ -197,3 +197,9 @@ model TagTranslation {
   @@unique([tagId, locale])
   @@index([locale])
 }
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
