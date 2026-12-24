@@ -243,7 +243,7 @@ export default async function DynamicPage({
               <PageStats slug={coloringPage.slug} views={coloringPage.views} downloads={coloringPage.downloads} likes={coloringPage.likes} className="mt-6" />
 
               {(coloringPage.difficulty || coloringPage.ageGroup || coloringPage.style) && (
-                <div className="mt-8 pt-6 border-t border-black/5 dark:border-white/5 flex flex-row items-center gap-6 sm:gap-12 flex-nowrap print:hidden overflow-x-auto no-scrollbar w-full">
+                <div className="mt-8 pt-6 border-t border-black/5 dark:border-white/5 flex flex-row items-center gap-x-6 gap-y-4 sm:gap-x-8 flex-wrap print:hidden w-full">
                   {coloringPage.difficulty && (() => {
                     const diff = coloringPage.difficulty.toLowerCase();
                     const level = 
