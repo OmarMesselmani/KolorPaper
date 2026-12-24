@@ -43,7 +43,7 @@ export interface ColoringCardData {
 export interface NavCategory {
   id: string;
   title: string;
-  esTitle?: string;
+  titles?: Partial<Record<string, string>>;
   slug: string;
   parentSlug?: string;
 }

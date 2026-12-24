@@ -21,6 +21,16 @@ interface ColoringPageTranslationRow {
   tags: string | null;
 }
 
+const D1_IN_CHUNK_SIZE = 50;
+
+function chunkArray<T>(items: T[], size: number): T[][] {
+  const chunks: T[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    chunks.push(items.slice(i, i + size));
+  }
+  return chunks;
+}
+
 /**
  * Apply stored translations to a list of categories for a given locale.
  * Falls back safely to the original English fields when a translation row
@@ -35,10 +45,16 @@ export async function localizeCategories(
   }
 
   try {
-    const ids = categories.map((c) => c.id);
-    const translations: CategoryTranslationRow[] = await prisma.categoryTranslation.findMany({
-      where: { locale, categoryId: { in: ids } },
-    });
+    const uniqueIds = Array.from(new Set(categories.map((c) => c.id)));
+    const chunks = chunkArray(uniqueIds, D1_IN_CHUNK_SIZE);
+    const chunkResults = await Promise.all(
+      chunks.map((ids) =>
+        prisma.categoryTranslation.findMany({
+          where: { locale, categoryId: { in: ids } },
+        }) as Promise<CategoryTranslationRow[]>
+      )
+    );
+    const translations: CategoryTranslationRow[] = chunkResults.flat();
     const byId = new Map<string, CategoryTranslationRow>(
       translations.map((t) => [t.categoryId, t])
     );
@@ -81,10 +97,16 @@ export async function localizeColoringPages(
   }
 
   try {
-    const ids = pages.map((p) => p.id);
-    const translations: ColoringPageTranslationRow[] = await prisma.coloringPageTranslation.findMany({
-      where: { locale, pageId: { in: ids } },
-    });
+    const uniqueIds = Array.from(new Set(pages.map((p) => p.id)));
+    const chunks = chunkArray(uniqueIds, D1_IN_CHUNK_SIZE);
+    const chunkResults = await Promise.all(
+      chunks.map((ids) =>
+        prisma.coloringPageTranslation.findMany({
+          where: { locale, pageId: { in: ids } },
+        }) as Promise<ColoringPageTranslationRow[]>
+      )
+    );
+    const translations: ColoringPageTranslationRow[] = chunkResults.flat();
     const byId = new Map<string, ColoringPageTranslationRow>(
       translations.map((t) => [t.pageId, t])
     );

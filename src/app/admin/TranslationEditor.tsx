@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from "react";
+import { nonDefaultLocales } from "@/i18n/config";
 
 interface TranslationEditorProps {
   isOpen: boolean;
@@ -27,6 +28,7 @@ export default function TranslationEditor({
   originalImageAlt,
   onSaved,
 }: TranslationEditorProps) {
+  const [activeLocale, setActiveLocale] = useState(locale);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [imageAlt, setImageAlt] = useState("");
@@ -34,6 +36,10 @@ export default function TranslationEditor({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [exists, setExists] = useState(false);
+
+  useEffect(() => {
+    setActiveLocale(locale);
+  }, [locale, isOpen]);
 
   useEffect(() => {
     if (!isOpen || !entityId) return;
@@ -47,7 +53,7 @@ export default function TranslationEditor({
     setExists(false);
 
     fetch(
-      `/api/admin/translations?entityType=${entityType}&entityId=${encodeURIComponent(entityId)}&locale=${locale}`,
+      `/api/admin/translations?entityType=${entityType}&entityId=${encodeURIComponent(entityId)}&locale=${activeLocale}`,
       {
         headers: { Authorization: `Bearer ${token}` },
       }
@@ -73,7 +79,7 @@ export default function TranslationEditor({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, entityType, entityId, locale, token]);
+  }, [isOpen, entityType, entityId, activeLocale, token]);
 
   if (!isOpen) return null;
 
@@ -96,7 +102,7 @@ export default function TranslationEditor({
         body: JSON.stringify({
           entityType,
           entityId,
-          locale,
+          locale: activeLocale,
           title: title.trim(),
           description: description.trim(),
           imageAlt: imageAlt.trim(),
@@ -107,7 +113,7 @@ export default function TranslationEditor({
         throw new Error(data?.error || "Failed to save translation.");
       }
       setExists(true);
-      onSaved?.(`Saved ${locale.toUpperCase()} translation for "${originalTitle}"`);
+      onSaved?.(`Saved ${activeLocale.toUpperCase()} translation for "${originalTitle}"`);
       onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to save translation.");
@@ -121,7 +127,7 @@ export default function TranslationEditor({
     setError("");
     try {
       const res = await fetch(
-        `/api/admin/translations?entityType=${entityType}&entityId=${encodeURIComponent(entityId)}&locale=${locale}`,
+        `/api/admin/translations?entityType=${entityType}&entityId=${encodeURIComponent(entityId)}&locale=${activeLocale}`,
         {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },
@@ -132,7 +138,7 @@ export default function TranslationEditor({
       setTitle("");
       setDescription("");
       setImageAlt("");
-      onSaved?.(`Deleted ${locale.toUpperCase()} translation for "${originalTitle}"`);
+      onSaved?.(`Deleted ${activeLocale.toUpperCase()} translation for "${originalTitle}"`);
       onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to delete translation.");
@@ -147,11 +153,27 @@ export default function TranslationEditor({
         <div className="flex items-center justify-between mb-5">
           <div>
             <h3 className="text-lg font-black text-gray-900 dark:text-white">
-              Spanish ({locale.toUpperCase()}) Translation
+              Translation ({activeLocale.toUpperCase()})
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
               Original: {originalTitle}
             </p>
+            <div className="flex items-center gap-1.5 mt-3">
+              {nonDefaultLocales.map((loc) => (
+                <button
+                  key={loc}
+                  type="button"
+                  onClick={() => setActiveLocale(loc)}
+                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase cursor-pointer transition-colors ${
+                    activeLocale === loc
+                      ? "bg-purple-600 text-white"
+                      : "bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10"
+                  }`}
+                >
+                  {loc}
+                </button>
+              ))}
+            </div>
           </div>
           <button
             type="button"

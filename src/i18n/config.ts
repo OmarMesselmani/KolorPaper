@@ -1,10 +1,18 @@
-export const locales = ['en', 'es'] as const;
+export const locales = ['en', 'es', 'pt'] as const;
 
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = 'en';
 
+export const nonDefaultLocales: readonly Exclude<Locale, 'en'>[] = ['es', 'pt'] as const;
+
 export const localeCookieName = 'kolorpaper_locale';
+
+export const localeOgMap: Record<Locale, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  pt: 'pt_BR',
+};
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
@@ -13,7 +21,7 @@ export function isLocale(value: string): value is Locale {
 /**
  * Detect the active locale from a pathname.
  * English lives at the root (`/`, `/nature/flowers`, ...), while non-default
- * locales use a prefix (`/es`, `/es/nature/flowers`, ...).
+ * locales use a prefix (`/es`, `/pt`, ...).
  */
 export function getLocaleFromPathname(pathname: string | null | undefined): Locale {
   if (!pathname) return defaultLocale;
@@ -41,11 +49,6 @@ export function stripLocalePrefix(pathname: string): string {
 
 /**
  * Build a localized path keeping the exact same slug.
- * Example:
- * - localizeHref('/nature/flowers', 'en') -> '/nature/flowers'
- * - localizeHref('/nature/flowers', 'es') -> '/es/nature/flowers'
- * - localizeHref('/es/nature/flowers', 'en') -> '/nature/flowers'
- * - localizeHref('/', 'es') -> '/es'
  */
 export function localizeHref(path: string, targetLocale: Locale): string {
   const basePath = stripLocalePrefix(path);

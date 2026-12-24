@@ -146,7 +146,7 @@ export default function NavMenu({ categories }: { categories: NavCategory[] }) {
                         className="flex-1 flex items-center gap-4 px-4 py-3.5 hover:bg-purple-600/5 dark:hover:bg-purple-500/10 hover:text-purple-600 dark:hover:text-purple-400 rounded-2xl transition-all font-bold text-gray-700 dark:text-gray-300"
                         onClick={() => setIsOpen(false)}
                       >
-                        {locale === 'es' ? (category.esTitle || category.title) : category.title}
+                        {category.titles?.[locale] || category.title}
                       </Link>
                       {subCats.length > 0 && (
                         <button 
@@ -170,7 +170,7 @@ export default function NavMenu({ categories }: { categories: NavCategory[] }) {
                             className="block px-4 py-2.5 text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-600/5 dark:hover:bg-purple-500/10 rounded-xl transition-all"
                             onClick={() => setIsOpen(false)}
                           >
-                            {locale === 'es' ? (sub.esTitle || sub.title) : sub.title}
+                            {sub.titles?.[locale] || sub.title}
                           </Link>
                         ))}
                       </div>

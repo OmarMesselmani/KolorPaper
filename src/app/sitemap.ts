@@ -6,103 +6,91 @@ import {
   getSitemapTags,
 } from '@/lib/data';
 import { getTranslatedEntityIds } from '@/lib/i18n-data';
+import { nonDefaultLocales, type Locale } from '@/i18n/config';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kolorpaper.com';
 
-  // Fetch all dynamic data in parallel; individual helpers already catch errors
-  // and return [] on failure, so one broken source won't crash the whole sitemap.
-  const [categories, pages, blogPosts, tags, esTranslated] = await Promise.all([
+  const [categories, pages, blogPosts, tags, ...translatedLists] = await Promise.all([
     getSitemapCategories(),
     getSitemapColoringPages(),
     getSitemapBlogPosts(),
     getSitemapTags(),
-    getTranslatedEntityIds('es'),
-  ] as const);
+    ...nonDefaultLocales.map((loc) => getTranslatedEntityIds(loc)),
+  ]);
 
-  const categoryEntries: MetadataRoute.Sitemap = categories.map((cat) => {
+  const translatedByLocale = new Map<Locale, Awaited<ReturnType<typeof getTranslatedEntityIds>>>(
+    nonDefaultLocales.map((loc, idx) => [loc, translatedLists[idx]])
+  );
+
+  const buildLanguagesMap = (path: string, availableLocales: Locale[]) => {
+    if (availableLocales.length === 0) return undefined;
+    const languages: Record<string, string> = {
+      en: path === '/' ? siteUrl : `${siteUrl}${path}`,
+    };
+    for (const loc of availableLocales) {
+      languages[loc] = path === '/' ? `${siteUrl}/${loc}` : `${siteUrl}/${loc}${path}`;
+    }
+    return { languages };
+  };
+
+  const categoryEntries: MetadataRoute.Sitemap = [];
+  for (const cat of categories) {
     const path = cat.parentSlug ? `/${cat.parentSlug}/${cat.slug}` : `/${cat.slug}`;
-    const hasEs = esTranslated.categoryIds.has(cat.id);
-    return {
+    const activeLocales = nonDefaultLocales.filter((loc) =>
+      translatedByLocale.get(loc)?.categoryIds.has(cat.id)
+    );
+    const alternates = buildLanguagesMap(path, activeLocales);
+
+    categoryEntries.push({
       url: `${siteUrl}${path}`,
       lastModified: cat.updatedAt,
       changeFrequency: 'weekly',
       priority: 0.8,
-      ...(hasEs
-        ? {
-            alternates: {
-              languages: {
-                en: `${siteUrl}${path}`,
-                es: `${siteUrl}/es${path}`,
-              },
-            },
-          }
-        : {}),
-    };
-  });
+      ...(alternates ? { alternates } : {}),
+    });
 
-  const esCategoryEntries: MetadataRoute.Sitemap = categories
-    .filter((cat) => esTranslated.categoryIds.has(cat.id))
-    .map((cat) => {
-      const path = cat.parentSlug ? `/${cat.parentSlug}/${cat.slug}` : `/${cat.slug}`;
-      return {
-        url: `${siteUrl}/es${path}`,
+    for (const loc of activeLocales) {
+      categoryEntries.push({
+        url: `${siteUrl}/${loc}${path}`,
         lastModified: cat.updatedAt,
         changeFrequency: 'weekly',
         priority: 0.8,
-        alternates: {
-          languages: {
-            en: `${siteUrl}${path}`,
-            es: `${siteUrl}/es${path}`,
-          },
-        },
-      };
-    });
+        ...(alternates ? { alternates } : {}),
+      });
+    }
+  }
 
-  const pageEntries: MetadataRoute.Sitemap = pages.map((page) => {
+  const pageEntries: MetadataRoute.Sitemap = [];
+  for (const page of pages) {
     const path = page.subCategorySlug
       ? `/${page.categorySlug}/${page.subCategorySlug}/${page.slug}`
       : `/${page.categorySlug}/${page.slug}`;
-    const hasEs = esTranslated.pageIds.has(page.id);
-    return {
+    const activeLocales = nonDefaultLocales.filter((loc) =>
+      translatedByLocale.get(loc)?.pageIds.has(page.id)
+    );
+    const alternates = buildLanguagesMap(path, activeLocales);
+
+    pageEntries.push({
       url: `${siteUrl}${path}`,
       lastModified: page.updatedAt,
       changeFrequency: 'monthly',
       priority: 0.6,
       images: [page.imageUrl],
-      ...(hasEs
-        ? {
-            alternates: {
-              languages: {
-                en: `${siteUrl}${path}`,
-                es: `${siteUrl}/es${path}`,
-              },
-            },
-          }
-        : {}),
-    };
-  });
+      ...(alternates ? { alternates } : {}),
+    });
 
-  const esPageEntries: MetadataRoute.Sitemap = pages
-    .filter((page) => esTranslated.pageIds.has(page.id))
-    .map((page) => {
-      const path = page.subCategorySlug
-        ? `/${page.categorySlug}/${page.subCategorySlug}/${page.slug}`
-        : `/${page.categorySlug}/${page.slug}`;
-      return {
-        url: `${siteUrl}/es${path}`,
+    for (const loc of activeLocales) {
+      pageEntries.push({
+        url: `${siteUrl}/${loc}${path}`,
         lastModified: page.updatedAt,
         changeFrequency: 'monthly',
         priority: 0.6,
         images: [page.imageUrl],
-        alternates: {
-          languages: {
-            en: `${siteUrl}${path}`,
-            es: `${siteUrl}/es${path}`,
-          },
-        },
-      };
-    });
+        ...(alternates ? { alternates } : {}),
+      });
+    }
+  }
 
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
@@ -118,31 +106,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  const homeAlternates = buildLanguagesMap('/', [...nonDefaultLocales]);
+
   return [
     {
       url: siteUrl,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1.0,
-      alternates: {
-        languages: {
-          en: siteUrl,
-          es: `${siteUrl}/es`,
-        },
-      },
+      ...(homeAlternates ? { alternates: homeAlternates } : {}),
     },
-    {
-      url: `${siteUrl}/es`,
+    ...nonDefaultLocales.map((loc) => ({
+      url: `${siteUrl}/${loc}`,
       lastModified: new Date(),
-      changeFrequency: 'daily',
+      changeFrequency: 'daily' as const,
       priority: 0.9,
-      alternates: {
-        languages: {
-          en: siteUrl,
-          es: `${siteUrl}/es`,
-        },
-      },
-    },
+      ...(homeAlternates ? { alternates: homeAlternates } : {}),
+    })),
     {
       url: `${siteUrl}/blog`,
       lastModified: new Date(),
@@ -174,9 +154,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     ...categoryEntries,
-    ...esCategoryEntries,
     ...pageEntries,
-    ...esPageEntries,
     ...blogEntries,
     ...tagEntries,
   ];

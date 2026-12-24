@@ -1,0 +1,135 @@
+{
+  "nav": {
+    "home": "Início",
+    "categories": "Categorias",
+    "menu": "Menu",
+    "closeMenu": "Fechar menu",
+    "searchPlaceholder": "Pesquisar desenhos para colorir..."
+  },
+  "hero": {
+    "titlePrefix": "Imprima, pinte,",
+    "titleHighlight": "sorria.",
+    "subtitle": "Cada página para colorir inclui um exemplo colorido e um desenho pronto para imprimir, tornando a pintura mais fácil e divertida.",
+    "imageAlt": "Desenhos para colorir grátis para imprimir para crianças e adultos - KolorPaper"
+  },
+  "home": {
+    "exploreThemes": "Explore temas para colorir",
+    "seeAllCategories": "Ver todas as categorias",
+    "startJourney": "Comece sua jornada de cores",
+    "tabs": {
+      "newest": "Mais recentes",
+      "downloads": "Mais baixados",
+      "likes": "Mais curtidos"
+    },
+    "seeMore": "Ver mais...",
+    "stats": {
+      "coloringPages": "Desenhos para colorir",
+      "views": "Visualizações",
+      "free": "Grátis",
+      "downloads": "Downloads"
+    },
+    "whyUs": {
+      "headingPrefix": "Por que",
+      "headingHighlight": "KolorPaper?",
+      "subtitle": "A maneira mais fácil de encontrar, imprimir e colorir milhares de páginas grátis em um só lugar.",
+      "features": {
+        "coloredReference": {
+          "title": "Referência colorida",
+          "description": "Cada página vem com um exemplo lindamente colorido para inspirar sua criatividade."
+        },
+        "completelyFree": {
+          "title": "Totalmente grátis",
+          "description": "Todas as páginas para colorir são 100% grátis para baixar e imprimir — sem taxas ocultas ou assinaturas."
+        },
+        "printReady": {
+          "title": "Pronto para imprimir",
+          "description": "Cada desenho é otimizado para impressão em alta qualidade, com traços nítidos e claros."
+        },
+        "alwaysUpdated": {
+          "title": "Sempre atualizado",
+          "description": "Adicionamos novos desenhos e categorias regularmente para você sempre descobrir algo novo."
+        }
+      }
+    }
+  },
+  "coloringPage": {
+    "print": "Imprimir",
+    "preparing": "Preparando...",
+    "downloadPdf": "Baixar PDF",
+    "pleaseWait": "Aguarde...",
+    "like": "Curtir",
+    "liked": "Curtido",
+    "difficulty": "Dificuldade",
+    "ageGroup": "Faixa etária",
+    "style": "Estilo",
+    "share": "Compartilhar com amigos",
+    "relatedSheets": "Desenhos relacionados",
+    "tags": "Tags",
+    "seeMore": "Ver mais",
+    "copyLink": "Copiar link",
+    "copied": "Copiado!",
+    "newBadge": "Novo"
+  },
+  "filters": {
+    "title": "Filtros",
+    "clear": "Limpar filtros",
+    "done": "Concluir",
+    "difficulty": "Dificuldade",
+    "ageGroup": "Faixa etária",
+    "style": "Estilo",
+    "difficulties": {
+      "very easy": "Muito fácil",
+      "easy": "Fácil",
+      "medium": "Médio",
+      "hard": "Difícil",
+      "very hard": "Muito difícil"
+    },
+    "ageGroups": {
+      "kids": "Crianças",
+      "adults": "Adultos",
+      "adult": "Adultos",
+      "toddler": "Pequenos",
+      "preschool": "Pré-escolar"
+    },
+    "styles": {
+      "cartoon": "Desenho animado",
+      "kawaii": "Kawaii",
+      "chibi": "Chibi",
+      "cute": "Fofo",
+      "realistic": "Realista",
+      "mandala": "Mandala",
+      "anime": "Anime"
+    }
+  },
+  "category": {
+    "allCategories": "Todas as categorias",
+    "subcategories": "Subcategorias",
+    "coloringPages": "Desenhos para colorir",
+    "relatedTopics": "Temas relacionados",
+    "pagesCount": "({count}) páginas",
+    "noDrawings": "Nenhum desenho encontrado com esses filtros nesta categoria."
+  },
+  "search": {
+    "title": "Pesquisar",
+    "resultsFor": "Resultados da pesquisa para \"{query}\"",
+    "filteredResults": "Resultados filtrados",
+    "noResults": "Nenhum resultado encontrado.",
+    "adjustFilters": "Tente ajustar seus filtros ou termo de pesquisa.",
+    "startPrompt": "Comece sua pesquisa",
+    "startHint": "Digite um termo acima ou clique no botão Filtros para explorar."
+  },
+  "footer": {
+    "tagline": "Dando vida às cores! Explore o universo do KolorPaper com desenhos imprimíveis de alta qualidade. Cada página inclui uma referência colorida para inspirar sua criatividade.",
+    "popularCategories": "Categorias populares",
+    "quickResources": "Recursos rápidos",
+    "about": "Sobre",
+    "homePage": "Página inicial",
+    "allCategories": "Todas as categorias",
+    "blog": "Blog",
+    "privacyPolicy": "Política de privacidade",
+    "termsOfUse": "Termos de uso",
+    "aboutUs": "Sobre nós",
+    "contactUs": "Fale conosco",
+    "rights": "Todos os direitos reservados."
+  }
+}

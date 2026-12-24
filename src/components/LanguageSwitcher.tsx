@@ -31,9 +31,21 @@ const SpainFlag = () => (
   </svg>
 );
 
+const PortugalFlag = () => (
+  <svg className="w-6 h-[18px] rounded-sm object-cover shadow-[0_1px_2px_rgba(0,0,0,0.1)] shrink-0" viewBox="0 0 600 400" aria-hidden="true">
+    <rect width="240" height="400" fill="#006600"/>
+    <rect x="240" width="360" height="400" fill="#ff0000"/>
+    <circle cx="240" cy="200" r="80" fill="#ffff00"/>
+    <rect x="204" y="160" width="72" height="80" rx="14" fill="#ff0000"/>
+    <rect x="218" y="174" width="44" height="52" rx="8" fill="#ffffff"/>
+    <circle cx="240" cy="200" r="6" fill="#003399"/>
+  </svg>
+);
+
 const languages: { code: Locale; name: string; label: string; flag: React.ReactNode }[] = [
   { code: 'en', name: 'English', label: 'English', flag: <USFlag /> },
   { code: 'es', name: 'Español', label: 'Español', flag: <SpainFlag /> },
+  { code: 'pt', name: 'Português', label: 'Português', flag: <PortugalFlag /> },
 ];
 
 export default function LanguageSwitcher({ onSelectLanguage }: { onSelectLanguage?: () => void }) {
@@ -77,7 +89,7 @@ export default function LanguageSwitcher({ onSelectLanguage }: { onSelectLanguag
     <div className="relative" ref={dropdownRef}>
       <button
         type="button"
-        className="flex items-center justify-between gap-2.5 px-3.5 py-2 bg-white dark:bg-gray-900 border border-purple-600/10 dark:border-white/10 rounded-xl cursor-pointer font-semibold text-sm text-gray-800 dark:text-gray-100 transition-all duration-300 shadow-sm w-[138px] font-inherit hover:border-purple-600 dark:hover:border-purple-500 hover:shadow-[0_10px_15px_-3px_rgba(124,58,237,0.1),0_4px_6px_-2px_rgba(124,58,237,0.05)] dark:hover:shadow-[0_10px_15px_-3px_rgba(168,85,247,0.15)] hover:-translate-y-[1px]"
+        className="flex items-center justify-between gap-2.5 px-3.5 py-2 bg-white dark:bg-gray-900 border border-purple-600/10 dark:border-white/10 rounded-xl cursor-pointer font-semibold text-sm text-gray-800 dark:text-gray-100 transition-all duration-300 shadow-sm w-[150px] font-inherit hover:border-purple-600 dark:hover:border-purple-500 hover:shadow-[0_10px_15px_-3px_rgba(124,58,237,0.1),0_4px_6px_-2px_rgba(124,58,237,0.05)] dark:hover:shadow-[0_10px_15px_-3px_rgba(168,85,247,0.15)] hover:-translate-y-[1px]"
         onClick={() => setIsOpen(!isOpen)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -104,7 +116,7 @@ export default function LanguageSwitcher({ onSelectLanguage }: { onSelectLanguag
 
       {isOpen && (
         <div
-          className="absolute top-[calc(100%+8px)] right-0 rtl:right-auto rtl:left-0 w-[138px] bg-white/95 dark:bg-gray-900/95 backdrop-blur-md rounded-2xl border border-purple-600/10 dark:border-white/10 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] overflow-hidden z-[1000]"
+          className="absolute top-[calc(100%+8px)] right-0 rtl:right-auto rtl:left-0 w-[150px] bg-white/95 dark:bg-gray-900/95 backdrop-blur-md rounded-2xl border border-purple-600/10 dark:border-white/10 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] overflow-hidden z-[1000]"
           role="listbox"
         >
           {languages.map((lang) => (
