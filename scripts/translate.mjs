@@ -205,8 +205,18 @@ async function main() {
     }));
     console.log(`Translating categories ${i + 1}-${i + batch.length} of ${categories.length}...`);
     const translated = await translateBatch(batch);
+    const batchIds = new Set(batch.map((b) => b.id));
     const lines = translated
-      .filter((tr) => tr && tr.id && tr.title)
+      .map((tr, idx) => {
+        if (!tr || !tr.title) return null;
+        const resolvedId = batchIds.has(tr.id)
+          ? tr.id
+          : translated.length === batch.length
+            ? batch[idx].id
+            : null;
+        return resolvedId ? { ...tr, id: resolvedId } : null;
+      })
+      .filter(Boolean)
       .map((tr) => {
         const id = `tr_${LOCALE}_cat_${crypto.createHash('sha1').update(tr.id).digest('hex').slice(0, 16)}`;
         return (
@@ -229,8 +239,18 @@ async function main() {
     }));
     console.log(`Translating pages ${i + 1}-${i + batch.length} of ${pages.length}...`);
     const translated = await translateBatch(batch);
+    const batchIds = new Set(batch.map((b) => b.id));
     const lines = translated
-      .filter((tr) => tr && tr.id && tr.title)
+      .map((tr, idx) => {
+        if (!tr || !tr.title) return null;
+        const resolvedId = batchIds.has(tr.id)
+          ? tr.id
+          : translated.length === batch.length
+            ? batch[idx].id
+            : null;
+        return resolvedId ? { ...tr, id: resolvedId } : null;
+      })
+      .filter(Boolean)
       .map((tr) => {
         const id = `tr_${LOCALE}_pg_${crypto.createHash('sha1').update(tr.id).digest('hex').slice(0, 16)}`;
         return (

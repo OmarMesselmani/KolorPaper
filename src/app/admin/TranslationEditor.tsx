@@ -86,7 +86,7 @@ export default function TranslationEditor({
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
-      setError("Spanish title is required.");
+      setError(`${activeLocale.toUpperCase()} title is required.`);
       return;
     }
 
@@ -197,7 +197,7 @@ export default function TranslationEditor({
 
             <div>
               <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">
-                Title (ES) *
+                Title ({activeLocale.toUpperCase()}) *
               </label>
               <p className="text-[11px] text-gray-400 mb-1.5">EN: {originalTitle}</p>
               <input
@@ -206,13 +206,13 @@ export default function TranslationEditor({
                 onChange={(e) => setTitle(e.target.value)}
                 required
                 className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-gray-950 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-purple-500"
-                placeholder="Título en español..."
+                placeholder={`Title in ${activeLocale.toUpperCase()}...`}
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">
-                Description (ES)
+                Description ({activeLocale.toUpperCase()})
               </label>
               {originalDescription && (
                 <p className="text-[11px] text-gray-400 mb-1.5 line-clamp-2">
@@ -224,13 +224,13 @@ export default function TranslationEditor({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-gray-950 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-purple-500"
-                placeholder="Descripción en español..."
+                placeholder={`Description in ${activeLocale.toUpperCase()}...`}
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 mb-1">
-                Image Alt (ES)
+                Image Alt ({activeLocale.toUpperCase()})
               </label>
               {originalImageAlt && (
                 <p className="text-[11px] text-gray-400 mb-1.5">EN: {originalImageAlt}</p>
@@ -240,7 +240,7 @@ export default function TranslationEditor({
                 value={imageAlt}
                 onChange={(e) => setImageAlt(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-gray-950 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-purple-500"
-                placeholder="Texto alternativo de la imagen..."
+                placeholder={`Image alt in ${activeLocale.toUpperCase()}...`}
               />
             </div>
 
@@ -253,7 +253,7 @@ export default function TranslationEditor({
                     onClick={handleDelete}
                     className="px-4 py-2 rounded-xl text-xs font-bold text-red-500 hover:bg-red-500/10 cursor-pointer disabled:opacity-50"
                   >
-                    Delete ES
+                    Delete {activeLocale.toUpperCase()}
                   </button>
                 )}
               </div>

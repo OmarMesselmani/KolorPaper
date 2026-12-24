@@ -65,6 +65,24 @@ const localeTemplates: Record<
     schemaDesc: (t) => `Desenho para colorir grátis de ${t}.`,
     shareTweet: (t) => `Confira este desenho grátis para colorir: ${t}`,
   },
+  de: {
+    notFound: "Nicht gefunden",
+    pageDesc: (t) => `Lade dieses kostenlose Ausmalbild „${t}“ herunter und drucke es aus.`,
+    catTitle: (t) => `${t} Ausmalbilder`,
+    catDesc: (t) => `Entdecke unsere Sammlung kostenloser ${t} Ausmalbilder zum Ausdrucken für Kinder und Erwachsene.`,
+    schemaName: (t) => `${t} - Kostenloses Ausmalbild`,
+    schemaDesc: (t) => `Kostenloses Ausmalbild zum Ausdrucken: ${t}.`,
+    shareTweet: (t) => `Schau dir dieses kostenlose Ausmalbild an: ${t}`,
+  },
+  fr: {
+    notFound: "Introuvable",
+    pageDesc: (t) => `Téléchargez et imprimez gratuitement ce coloriage : ${t}.`,
+    catTitle: (t) => `Coloriages ${t}`,
+    catDesc: (t) => `Explorez notre collection de coloriages gratuits de ${t} à imprimer pour enfants et adultes.`,
+    schemaName: (t) => `${t} - Coloriage gratuit à imprimer`,
+    schemaDesc: (t) => `Coloriage gratuit à imprimer : ${t}.`,
+    shareTweet: (t) => `Découvre ce coloriage gratuit à imprimer : ${t}`,
+  },
 };
 
 export async function buildLocalizedDynamicMetadata(

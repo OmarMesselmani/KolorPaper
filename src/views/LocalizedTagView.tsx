@@ -35,6 +35,22 @@ const tagCopy: Record<
     noResults: "Nenhum resultado encontrado.",
     adjustFilters: "Tente ajustar seus filtros.",
   },
+  de: {
+    tagPrefix: "Schlagwort",
+    titleSuffix: "Ausmalbilder",
+    desc: (tag) => `Kostenlose ${tag} Ausmalbilder zum Ausdrucken für Kinder und Erwachsene in hoher Qualität.`,
+    resultsFor: (tag) => `Ergebnisse für das Schlagwort „${tag}“`,
+    noResults: "Keine Ergebnisse gefunden.",
+    adjustFilters: "Versuche, deine Filter anzupassen.",
+  },
+  fr: {
+    tagPrefix: "Mot-clé",
+    titleSuffix: "Coloriages",
+    desc: (tag) => `Coloriages gratuits de ${tag} à imprimer pour enfants et adultes en haute qualité.`,
+    resultsFor: (tag) => `Résultats pour le mot-clé « ${tag} »`,
+    noResults: "Aucun résultat trouvé.",
+    adjustFilters: "Essayez d'ajuster vos filtres.",
+  },
 };
 
 export async function buildLocalizedTagMetadata(

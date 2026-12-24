@@ -21,6 +21,16 @@ const copyByLocale: Record<
     subtitle: "Explore todas as nossas categorias principais e temas específicos para encontrar exatamente o que procura.",
     empty: "Nenhuma categoria encontrada.",
   },
+  de: {
+    description: "Entdecke alle Kategorien und Themen kostenloser Ausmalbilder auf KolorPaper.",
+    subtitle: "Durchstöbere alle unsere Hauptkategorien und Themen, um genau das Richtige zum Ausmalen zu finden.",
+    empty: "Keine Kategorien gefunden.",
+  },
+  fr: {
+    description: "Explorez toutes les catégories et tous les thèmes de coloriages gratuits sur KolorPaper.",
+    subtitle: "Parcourez toutes nos catégories principales et nos thèmes pour trouver exactement le coloriage que vous cherchez.",
+    empty: "Aucune catégorie trouvée.",
+  },
 };
 
 export function buildLocalizedCategoriesMetadata(locale: Exclude<Locale, 'en'>): Metadata {

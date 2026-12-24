@@ -42,10 +42,28 @@ const PortugalFlag = () => (
   </svg>
 );
 
+const GermanyFlag = () => (
+  <svg className="w-6 h-[18px] rounded-sm object-cover shadow-[0_1px_2px_rgba(0,0,0,0.1)] shrink-0" viewBox="0 0 5 3" aria-hidden="true">
+    <rect width="5" height="1" y="0" fill="#000000"/>
+    <rect width="5" height="1" y="1" fill="#dd0000"/>
+    <rect width="5" height="1" y="2" fill="#ffce00"/>
+  </svg>
+);
+
+const FranceFlag = () => (
+  <svg className="w-6 h-[18px] rounded-sm object-cover shadow-[0_1px_2px_rgba(0,0,0,0.1)] shrink-0" viewBox="0 0 3 2" aria-hidden="true">
+    <rect width="1" height="2" x="0" fill="#002395"/>
+    <rect width="1" height="2" x="1" fill="#ffffff"/>
+    <rect width="1" height="2" x="2" fill="#ed2939"/>
+  </svg>
+);
+
 const languages: { code: Locale; name: string; label: string; flag: React.ReactNode }[] = [
   { code: 'en', name: 'English', label: 'English', flag: <USFlag /> },
   { code: 'es', name: 'Español', label: 'Español', flag: <SpainFlag /> },
   { code: 'pt', name: 'Português', label: 'Português', flag: <PortugalFlag /> },
+  { code: 'de', name: 'Deutsch', label: 'Deutsch', flag: <GermanyFlag /> },
+  { code: 'fr', name: 'Français', label: 'Français', flag: <FranceFlag /> },
 ];
 
 export default function LanguageSwitcher({ onSelectLanguage }: { onSelectLanguage?: () => void }) {

@@ -1,10 +1,10 @@
-export const locales = ['en', 'es', 'pt'] as const;
+export const locales = ['en', 'es', 'pt', 'de', 'fr'] as const;
 
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = 'en';
 
-export const nonDefaultLocales: readonly Exclude<Locale, 'en'>[] = ['es', 'pt'] as const;
+export const nonDefaultLocales: readonly Exclude<Locale, 'en'>[] = ['es', 'pt', 'de', 'fr'] as const;
 
 export const localeCookieName = 'kolorpaper_locale';
 
@@ -12,6 +12,8 @@ export const localeOgMap: Record<Locale, string> = {
   en: 'en_US',
   es: 'es_ES',
   pt: 'pt_BR',
+  de: 'de_DE',
+  fr: 'fr_FR',
 };
 
 export function isLocale(value: string): value is Locale {

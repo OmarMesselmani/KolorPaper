@@ -1,0 +1,135 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "categories": "Kategorien",
+    "menu": "Menü",
+    "closeMenu": "Menü schließen",
+    "searchPlaceholder": "Ausmalbilder suchen..."
+  },
+  "hero": {
+    "titlePrefix": "Ausdrucken, ausmalen,",
+    "titleHighlight": "lächeln.",
+    "subtitle": "Jedes Ausmalbild enthält eine farbige Vorlage und eine druckfertige Malvorlage – so macht das Ausmalen noch mehr Spaß.",
+    "imageAlt": "Kostenlose Ausmalbilder zum Ausdrucken für Kinder und Erwachsene - KolorPaper"
+  },
+  "home": {
+    "exploreThemes": "Malthemen entdecken",
+    "seeAllCategories": "Alle Kategorien ansehen",
+    "startJourney": "Starte dein Malabenteuer",
+    "tabs": {
+      "newest": "Neueste",
+      "downloads": "Meistgeladen",
+      "likes": "Beliebteste"
+    },
+    "seeMore": "Mehr anzeigen...",
+    "stats": {
+      "coloringPages": "Ausmalbilder",
+      "views": "Aufrufe",
+      "free": "Kostenlos",
+      "downloads": "Downloads"
+    },
+    "whyUs": {
+      "headingPrefix": "Warum",
+      "headingHighlight": "KolorPaper?",
+      "subtitle": "Der einfachste Weg, tausende kostenlose Ausmalbilder zu finden, auszudrucken und auszumalen – alles an einem Ort.",
+      "features": {
+        "coloredReference": {
+          "title": "Farbige Vorlage",
+          "description": "Jede Seite enthält ein liebevoll ausgemaltes Beispiel, um deine Kreativität zu inspirieren."
+        },
+        "completelyFree": {
+          "title": "Komplett kostenlos",
+          "description": "Alle Ausmalbilder sind zu 100 % kostenlos zum Herunterladen und Ausdrucken – ohne versteckte Kosten oder Abos."
+        },
+        "printReady": {
+          "title": "Druckfertige Qualität",
+          "description": "Jede Malvorlage ist für hochwertiges Ausdrucken optimiert, damit alle Linien gestochen scharf bleiben."
+        },
+        "alwaysUpdated": {
+          "title": "Immer aktuell",
+          "description": "Wir fügen regelmäßig neue Ausmalbilder und Kategorien hinzu, damit es immer etwas Neues zu entdecken gibt."
+        }
+      }
+    }
+  },
+  "coloringPage": {
+    "print": "Drucken",
+    "preparing": "Wird vorbereitet...",
+    "downloadPdf": "PDF herunterladen",
+    "pleaseWait": "Bitte warten...",
+    "like": "Gefällt mir",
+    "liked": "Gefällt dir",
+    "difficulty": "Schwierigkeit",
+    "ageGroup": "Altersgruppe",
+    "style": "Stil",
+    "share": "Mit Freunden teilen",
+    "relatedSheets": "Ähnliche Ausmalbilder",
+    "tags": "Schlagwörter",
+    "seeMore": "Mehr entdecken",
+    "copyLink": "Link kopieren",
+    "copied": "Kopiert!",
+    "newBadge": "Neu"
+  },
+  "filters": {
+    "title": "Filter",
+    "clear": "Filter zurücksetzen",
+    "done": "Fertig",
+    "difficulty": "Schwierigkeit",
+    "ageGroup": "Altersgruppe",
+    "style": "Stil",
+    "difficulties": {
+      "very easy": "Sehr einfach",
+      "easy": "Einfach",
+      "medium": "Mittel",
+      "hard": "Schwer",
+      "very hard": "Sehr schwer"
+    },
+    "ageGroups": {
+      "kids": "Kinder",
+      "adults": "Erwachsene",
+      "adult": "Erwachsene",
+      "toddler": "Kleinkinder",
+      "preschool": "Vorschule"
+    },
+    "styles": {
+      "cartoon": "Cartoon",
+      "kawaii": "Kawaii",
+      "chibi": "Chibi",
+      "cute": "Niedlich",
+      "realistic": "Realistisch",
+      "mandala": "Mandala",
+      "anime": "Anime"
+    }
+  },
+  "category": {
+    "allCategories": "Alle Kategorien",
+    "subcategories": "Unterkategorien",
+    "coloringPages": "Ausmalbilder",
+    "relatedTopics": "Ähnliche Themen",
+    "pagesCount": "({count}) Seiten",
+    "noDrawings": "Keine Ausmalbilder gefunden, die deinen Filtern in dieser Kategorie entsprechen."
+  },
+  "search": {
+    "title": "Suche",
+    "resultsFor": "Suchergebnisse für \"{query}\"",
+    "filteredResults": "Gefilterte Ergebnisse",
+    "noResults": "Keine Ergebnisse gefunden.",
+    "adjustFilters": "Versuche, deine Filter oder den Suchbegriff anzupassen.",
+    "startPrompt": "Starte deine Suche",
+    "startHint": "Gib oben einen Suchbegriff ein oder klicke auf Filter, um zu stöbern."
+  },
+  "footer": {
+    "tagline": "Farben zum Leben erwecken! Entdecke die Welt von KolorPaper mit hochwertigen kostenlosen Ausmalbildern zum Ausdrucken. Jede Seite enthält eine farbige Vorlage zur Inspiration.",
+    "popularCategories": "Beliebte Kategorien",
+    "quickResources": "Schnellzugriff",
+    "about": "Über uns",
+    "homePage": "Startseite",
+    "allCategories": "Alle Kategorien",
+    "blog": "Blog",
+    "privacyPolicy": "Datenschutz",
+    "termsOfUse": "Nutzungsbedingungen",
+    "aboutUs": "Über uns",
+    "contactUs": "Kontakt",
+    "rights": "Alle Rechte vorbehalten."
+  }
+}

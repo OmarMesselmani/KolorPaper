@@ -1,0 +1,135 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "categories": "Catégories",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "searchPlaceholder": "Rechercher des coloriages..."
+  },
+  "hero": {
+    "titlePrefix": "Imprime, colorie,",
+    "titleHighlight": "souris.",
+    "subtitle": "Chaque coloriage comprend un modèle colorié et un dessin à imprimer, pour colorier plus facilement et s'amuser encore plus.",
+    "imageAlt": "Coloriages gratuits à imprimer pour enfants et adultes - KolorPaper"
+  },
+  "home": {
+    "exploreThemes": "Explorer les thèmes de coloriage",
+    "seeAllCategories": "Voir toutes les catégories",
+    "startJourney": "Commence ton aventure coloriage",
+    "tabs": {
+      "newest": "Nouveautés",
+      "downloads": "Plus téléchargés",
+      "likes": "Plus aimés"
+    },
+    "seeMore": "Voir plus...",
+    "stats": {
+      "coloringPages": "Coloriages",
+      "views": "Vues",
+      "free": "Gratuit",
+      "downloads": "Téléchargements"
+    },
+    "whyUs": {
+      "headingPrefix": "Pourquoi",
+      "headingHighlight": "KolorPaper ?",
+      "subtitle": "La façon la plus simple de trouver, imprimer et colorier des milliers de dessins gratuits — au même endroit.",
+      "features": {
+        "coloredReference": {
+          "title": "Modèle colorié",
+          "description": "Chaque dessin est accompagné d'un magnifique modèle colorié pour inspirer ta créativité."
+        },
+        "completelyFree": {
+          "title": "100 % gratuit",
+          "description": "Tous nos coloriages sont entièrement gratuits à télécharger et imprimer — sans frais cachés ni abonnement."
+        },
+        "printReady": {
+          "title": "Prêt à imprimer",
+          "description": "Chaque page est optimisée pour une impression haute qualité avec des traits nets et précis."
+        },
+        "alwaysUpdated": {
+          "title": "Toujours mis à jour",
+          "description": "Nous ajoutons régulièrement de nouveaux coloriages et catégories pour toujours avoir de nouvelles découvertes."
+        }
+      }
+    }
+  },
+  "coloringPage": {
+    "print": "Imprimer",
+    "preparing": "Préparation...",
+    "downloadPdf": "Télécharger le PDF",
+    "pleaseWait": "Veuillez patienter...",
+    "like": "J'aime",
+    "liked": "Aimé",
+    "difficulty": "Difficulté",
+    "ageGroup": "Âge",
+    "style": "Style",
+    "share": "Partager avec des amis",
+    "relatedSheets": "Coloriages similaires",
+    "tags": "Mots-clés",
+    "seeMore": "Voir plus",
+    "copyLink": "Copier le lien",
+    "copied": "Copié !",
+    "newBadge": "Nouveau"
+  },
+  "filters": {
+    "title": "Filtres",
+    "clear": "Effacer les filtres",
+    "done": "Appliquer",
+    "difficulty": "Difficulté",
+    "ageGroup": "Âge",
+    "style": "Style",
+    "difficulties": {
+      "very easy": "Très facile",
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "very hard": "Très difficile"
+    },
+    "ageGroups": {
+      "kids": "Enfants",
+      "adults": "Adultes",
+      "adult": "Adultes",
+      "toddler": "Tout-petits",
+      "preschool": "Maternelle"
+    },
+    "styles": {
+      "cartoon": "Cartoon",
+      "kawaii": "Kawaii",
+      "chibi": "Chibi",
+      "cute": "Mignon",
+      "realistic": "Réaliste",
+      "mandala": "Mandala",
+      "anime": "Anime"
+    }
+  },
+  "category": {
+    "allCategories": "Toutes les catégories",
+    "subcategories": "Sous-catégories",
+    "coloringPages": "Coloriages",
+    "relatedTopics": "Thèmes associés",
+    "pagesCount": "({count}) dessins",
+    "noDrawings": "Aucun coloriage ne correspond à vos filtres dans cette catégorie."
+  },
+  "search": {
+    "title": "Recherche",
+    "resultsFor": "Résultats de recherche pour « {query} »",
+    "filteredResults": "Résultats filtrés",
+    "noResults": "Aucun résultat trouvé.",
+    "adjustFilters": "Essayez d'ajuster vos filtres ou votre terme de recherche.",
+    "startPrompt": "Lancez votre recherche",
+    "startHint": "Saisissez un mot-clé ci-dessus ou cliquez sur le bouton Filtres pour parcourir."
+  },
+  "footer": {
+    "tagline": "Donnons vie aux couleurs ! Explorez l'univers KolorPaper de coloriages gratuits à imprimer en haute qualité. Chaque dessin comprend un modèle colorié pour inspirer votre créativité.",
+    "popularCategories": "Catégories populaires",
+    "quickResources": "Liens rapides",
+    "about": "À propos",
+    "homePage": "Accueil",
+    "allCategories": "Toutes les catégories",
+    "blog": "Blog",
+    "privacyPolicy": "Politique de confidentialité",
+    "termsOfUse": "Conditions d'utilisation",
+    "aboutUs": "À propos",
+    "contactUs": "Contact",
+    "rights": "Tous droits réservés."
+  }
+}

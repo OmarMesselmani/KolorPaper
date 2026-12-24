@@ -2,6 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { getErrorMessage } from "@/lib/error";
+import { nonDefaultLocales } from "@/i18n/config";
+
+const activeLocaleBadges = nonDefaultLocales.map((l) => l.toUpperCase()).join(", ");
 
 interface AdminSettingsProps {
   token: string;
@@ -156,7 +159,7 @@ export default function AdminSettings({ token }: AdminSettingsProps) {
               Auto-Translation (Gemini API)
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              Automatically translates new coloring pages (title, description, image alt) to Spanish before publishing. Slug and tags stay in English.
+              Automatically translates new coloring pages (title, description, image alt) into all active languages ({activeLocaleBadges}) in a single Gemini call before publishing. Slug and tags stay in English.
             </p>
           </div>
           {hasGeminiKey && (
@@ -205,7 +208,7 @@ export default function AdminSettings({ token }: AdminSettingsProps) {
               className="w-4 h-4 accent-purple-600 rounded"
             />
             <span className="text-sm font-bold text-gray-700 dark:text-gray-300">
-              Translate new pages to Spanish automatically before publishing
+              Translate new pages to all active languages ({activeLocaleBadges}) automatically before publishing
             </span>
           </label>
 

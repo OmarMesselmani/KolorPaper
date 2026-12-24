@@ -20,6 +20,18 @@ const blogCopyByLocale: Record<
     description: 'Descubra dicas úteis, guias e os incríveis benefícios de colorir para crianças e adultos.',
     empty: 'Nenhum artigo disponível no momento. Volte em breve!',
   },
+  de: {
+    title: 'Blog & Artikel',
+    highlight: '& Artikel',
+    description: 'Entdecke hilfreiche Tipps, Ratgeber und die wunderbaren Vorteile des Ausmalens für Kinder und Erwachsene.',
+    empty: 'Momentan sind keine Artikel verfügbar. Schau bald wieder vorbei!',
+  },
+  fr: {
+    title: 'Blog et articles',
+    highlight: 'et articles',
+    description: 'Découvrez des conseils utiles, des guides et les merveilleux bienfaits du coloriage pour enfants et adultes.',
+    empty: 'Aucun article disponible pour le moment. Revenez bientôt !',
+  },
 };
 
 export function buildLocalizedBlogMetadata(locale: Exclude<Locale, 'en'>): Metadata {

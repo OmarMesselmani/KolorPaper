@@ -22,6 +22,16 @@ const homeMetaByLocale: Record<Exclude<Locale, 'en'>, { title: string; descripti
     description:
       "Desenhos para colorir grátis para imprimir com exemplos coloridos para crianças e adultos. Baixe folhas para colorir e inspire sua criatividade.",
   },
+  de: {
+    title: "KolorPaper | Kostenlose Ausmalbilder zum Ausdrucken",
+    description:
+      "Kostenlose Ausmalbilder zum Ausdrucken mit farbigen Vorlagen für Kinder und Erwachsene. Lade Malvorlagen herunter und lass deiner Kreativität freien Lauf.",
+  },
+  fr: {
+    title: "KolorPaper | Coloriages gratuits à imprimer",
+    description:
+      "Coloriages gratuits à imprimer avec modèles coloriés pour enfants et adultes. Téléchargez des dessins à colorier et laissez libre cours à votre créativité.",
+  },
 };
 
 export function buildLocalizedHomeMetadata(locale: Exclude<Locale, 'en'>): Metadata {
