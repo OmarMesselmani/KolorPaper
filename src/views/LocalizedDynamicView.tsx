@@ -462,7 +462,7 @@ export default async function LocalizedDynamicView({
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {parsedTags.map((tag) => (
-                          <Tag key={tag} name={tag} />
+                          <Tag key={tag} name={tag} locale={locale} />
                         ))}
                       </div>
                     </div>

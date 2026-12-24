@@ -88,14 +88,17 @@ export default function NavMenu({ categories }: { categories: NavCategory[] }) {
             className={`fixed top-0 left-0 h-screen min-h-screen w-[340px] sm:w-[400px] bg-white dark:bg-gray-900 shadow-2xl z-[1001] transition-transform duration-300 ease-out flex flex-col ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
             style={{ height: '100vh' }}
           >
-            <div className="p-6 border-b border-purple-600/10 dark:border-white/10 flex justify-between items-center bg-white dark:bg-gray-900 sticky top-0 z-10">
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl font-extrabold bg-gradient-to-br from-purple-600 to-pink-500 bg-clip-text text-transparent">{dict.nav.categories}</h2>
+            <div className="border-b border-purple-600/10 dark:border-white/10 bg-white dark:bg-gray-900 sticky top-0 z-10">
+              {/* Mobile Top Controls Row (Language + Dark Mode) */}
+              <div className="sm:hidden flex items-center justify-between gap-3 px-6 pt-5 pb-3 border-b border-purple-600/5 dark:border-white/5">
+                <LanguageSwitcher onSelectLanguage={() => setIsOpen(false)} />
+                <DarkModeToggle />
               </div>
-              <div className="flex items-center gap-2">
-                <div className="sm:hidden flex items-center gap-2">
-                  <LanguageSwitcher onSelectLanguage={() => setIsOpen(false)} />
-                  <DarkModeToggle />
+
+              {/* Categories Title + Close Button Row */}
+              <div className="px-6 py-4 sm:p-6 flex justify-between items-center">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-xl font-extrabold bg-gradient-to-br from-purple-600 to-pink-500 bg-clip-text text-transparent">{dict.nav.categories}</h2>
                 </div>
                 <button 
                   onClick={() => setIsOpen(false)}

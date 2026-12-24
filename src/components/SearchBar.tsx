@@ -69,7 +69,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
     e.preventDefault();
     if (query.trim()) {
       setIsFocused(false); // Close dropdown
-      router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+      router.push(`${localizeHref('/search', locale)}?q=${encodeURIComponent(query.trim())}`);
       if (onSearch) {
         onSearch();
       }
@@ -159,7 +159,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
                 {results.tags.map((tag) => (
                   <Link 
                     key={tag.name} 
-                    href={`/tags/${encodeURIComponent(tag.name)}`}
+                    href={localizeHref(`/tags/${encodeURIComponent(tag.name)}`, locale)}
                     onClick={() => setIsFocused(false)}
                     className="flex items-center px-4 py-2 hover:bg-purple-50 dark:hover:bg-purple-900/20 text-black dark:text-white hover:text-purple-600 dark:hover:text-purple-400 text-sm transition-colors"
                   >

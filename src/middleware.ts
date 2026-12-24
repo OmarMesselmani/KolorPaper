@@ -40,6 +40,7 @@ export async function middleware(request: NextRequest) {
     !pathname.startsWith('/api') &&
     !pathname.startsWith('/admin') &&
     !pathname.startsWith('/_next') &&
+    !pathname.startsWith('/blog/') &&
     !pathname.includes('.')
   ) {
     const savedLocale = request.cookies.get(localeCookieName)?.value;
